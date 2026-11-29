@@ -154,6 +154,13 @@ const grokOAuthPlugin = authConfigured
   ? genericOAuth({
       config: GROK_PROVIDERS.map(({ providerId, idp }) => ({
         providerId,
+        // Keep the broker's OIDC subject as the existing account identifier.
+        accountSubject: ({ profile }) => {
+          if (typeof profile.sub !== "string" || !profile.sub) {
+            throw new Error("The authentication broker did not return a subject.");
+          }
+          return profile.sub;
+        },
         clientId: grokClientId as string,
         clientSecret: grokClientSecret as string,
         // Prefer static endpoints over `discoveryUrl` so initiating (and
