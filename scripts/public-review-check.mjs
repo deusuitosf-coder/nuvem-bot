@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 const origin = "http://127.0.0.1:8081";
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 try {
-  for (const width of [1280, 390, 320]) {
+  for (const width of [1440, 1024, 768, 390, 320]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, locale: "pt-BR" });
     const page = await context.newPage();
     const errors = [];
@@ -23,13 +23,36 @@ try {
       }
       for (const href of ["/contato", "/termos", "/privacidade"]) assert.ok(await page.locator(`a[href="${href}"]`).count() > 0, `${path} missing ${href}`);
       if (path === "/") {
+        const pilot = page.getByRole("button", { name: "Nuvem Piloto", exact: true });
+        await pilot.focus();
+        await page.keyboard.press("Enter");
+        const panel = page.getByRole("region", { name: "Nuvem Piloto" });
+        await panel.waitFor();
+        assert.equal(await panel.getByRole("link").count(), 6);
+        assert.equal(await panel.evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
+        await panel.getByRole("combobox").selectOption("en");
+        await panel.getByRole("link", { name: "Contact support" }).waitFor();
+        await panel.getByRole("combobox").selectOption("es");
+        await panel.getByRole("link", { name: "Contactar con soporte" }).waitFor();
+        await page.keyboard.press("Escape");
+        await panel.waitFor({ state: "hidden" });
+        assert.equal(await pilot.evaluate(el => document.activeElement === el), true);
         await page.getByRole("link", { name: "Criar conta", exact: true }).click();
         await page.getByRole("button", { name: "Cadastrar e confirmar e-mail", exact: true }).waitFor();
         await page.getByRole("link", { name: "Entrar", exact: true }).click();
         await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).waitFor();
         await page.screenshot({ path: `/workspace/screenshots/public-home-${width}.png`, fullPage: false });
       }
-      if (path === "/contato") assert.ok(await page.locator('a[href="mailto:contato@nuvembot.net"]').count() > 0);
+      if (path === "/contato") {
+        assert.ok(await page.locator('a[href="mailto:contato@nuvembot.net"]').count() > 0);
+        await page.getByRole("button", { name: "Preparar e-mail" }).waitFor();
+        assert.equal(await page.getByLabel("Assunto").evaluate(el => el.validity.valueMissing), true);
+        assert.equal(await page.getByLabel("Mensagem").evaluate(el => el.validity.valueMissing), true);
+        await page.getByLabel("Assunto").selectOption("Orçamento e pagamento");
+        await page.getByLabel("Protocolo do pedido (opcional)").fill("TESTE-123");
+        await page.getByLabel("Mensagem").fill("Mensagem fictícia de teste.");
+        assert.equal(await page.locator("form").evaluate(el => el.checkValidity()), true);
+      }
       console.log(`OK ${width}px ${path}`);
     }
     for (const path of links) {
