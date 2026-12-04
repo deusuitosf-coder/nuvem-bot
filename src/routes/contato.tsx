@@ -16,6 +16,9 @@ function Contact() {
     <InformationPage title="Como podemos ajudar?">
       <p>Conte o que aconteceu. O formulário prepara a mensagem no seu aplicativo de e-mail para você revisar e enviar ao atendimento.</p>
       <form
+        action={`mailto:${supportEmail}`}
+        method="post"
+        encType="text/plain"
         className="space-y-5 rounded-2xl border border-line bg-surface p-5 sm:p-7"
         onSubmit={(event) => {
           event.preventDefault();
