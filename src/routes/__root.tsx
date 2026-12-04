@@ -4,6 +4,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { InformationLinks } from "@/components/site-information";
 import { NetworkNotice } from "@/components/network-notice";
+import { NuvemPiloto } from "@/components/nuvem-piloto";
 
 const APP_NAME = "Nuven Bot";
 
@@ -41,6 +42,7 @@ export const Route = createRootRoute({
           <NetworkNotice />
           <div id="conteudo" tabIndex={-1}><Outlet /></div>
           <InformationLinks />
+          <NuvemPiloto />
         </AuthProvider>
         <Scripts />
       </body>
