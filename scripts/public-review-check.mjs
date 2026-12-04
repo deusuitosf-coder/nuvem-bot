@@ -37,6 +37,17 @@ try {
         await page.keyboard.press("Escape");
         await panel.waitFor({ state: "hidden" });
         assert.equal(await pilot.evaluate(el => document.activeElement === el), true);
+        if (width === 768) {
+          const zoom = await page.addStyleTag({ content: "html { zoom: 2; }" });
+          await pilot.click();
+          await panel.waitFor();
+          assert.equal(await panel.evaluate(el => {
+            const rect = el.getBoundingClientRect();
+            return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
+          }), true);
+          await page.keyboard.press("Escape");
+          await zoom.evaluate(el => el.remove());
+        }
         await page.getByRole("link", { name: "Criar conta", exact: true }).click();
         await page.getByRole("button", { name: "Cadastrar e confirmar e-mail", exact: true }).waitFor();
         await page.getByRole("link", { name: "Entrar", exact: true }).click();

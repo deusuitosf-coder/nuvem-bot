@@ -55,7 +55,7 @@ export function NuvemPiloto() {
         popover="auto"
         aria-labelledby="nuvem-piloto-title"
         lang={language === "pt" ? "pt-BR" : language}
-        className="fixed inset-auto right-3 bottom-17 m-0 max-h-[calc(100dvh-5rem)] w-sm max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-4 font-sans text-ink shadow-xl sm:right-5 sm:bottom-19"
+        className="fixed inset-auto right-3 bottom-17 m-0 max-h-[calc(100%-5rem)] w-sm max-w-[calc(100%-1.5rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-4 font-sans text-ink shadow-xl sm:right-5 sm:bottom-19"
       >
         <header className="flex items-center gap-3">
           <img src="/nuvem-piloto.webp" alt="" width="40" height="40" className="size-10 rounded-lg object-cover" />
