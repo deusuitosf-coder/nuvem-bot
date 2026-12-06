@@ -30,6 +30,45 @@ export function AccountAccess({ embedded = false }: { embedded?: boolean }) {
     window.addEventListener("hashchange", syncMode);
     return () => window.removeEventListener("hashchange", syncMode);
   }, []);
+  async function resendConfirmation() {
+    const address = email.trim();
+    const validator = document.createElement("input");
+    validator.type = "email";
+    validator.required = true;
+    validator.value = address;
+    if (!validator.validity.valid) {
+      setMessage("Informe um e-mail válido para reenviar a confirmação.");
+      return;
+    }
+    setBusy(true);
+    setMessage("");
+    try {
+      const { error } = await cloudClient().auth.resend({
+        type: "signup",
+        email: address,
+        options: { emailRedirectTo: "https://www.nuvembot.net/conta" },
+      });
+      if (error) throw error;
+      setMessage("Se o cadastro precisar de confirmação, confira seu e-mail e o spam.");
+    } catch (error) {
+      const status = typeof error === "object" && error !== null && "status" in error ? error.status : undefined;
+      const code = typeof error === "object" && error !== null && "code" in error ? error.code : undefined;
+      if (status === 429 || code === "over_email_send_rate_limit" || code === "over_request_rate_limit") {
+        setMessage("Limite de tentativas atingido. Aguarde alguns minutos antes de pedir outro e-mail.");
+      } else if (navigator.onLine === false) {
+        setMessage("Você está sem conexão. Reconecte-se à internet e tente reenviar.");
+      } else if (status === 526) {
+        setMessage("O reenvio está temporariamente indisponível por uma falha de conexão segura (526). Tente mais tarde.");
+      } else if (typeof status === "number" && status >= 500) {
+        setMessage("O serviço de confirmação está temporariamente indisponível. Tente mais tarde.");
+      } else {
+        setMessage("Não foi possível solicitar o reenvio agora. Confira o endereço e tente mais tarde.");
+      }
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const field = "mt-2 min-h-12 w-full rounded-xl border border-line bg-surface px-3 text-base text-ink";
   const tab = (active: boolean) => `min-h-11 flex-1 rounded-lg px-3 text-sm font-medium transition-colors ${active ? "bg-sky text-surface" : "text-navy hover:bg-mist"}`;
   const Title = embedded ? "h2" : "h1";
@@ -63,7 +102,7 @@ export function AccountAccess({ embedded = false }: { embedded?: boolean }) {
         {mode === "signup" && <p className="text-sm text-muted">Use uma senha exclusiva com pelo menos 12 caracteres. O cadastro depende da confirmação do seu e-mail. Consulte os <a className="text-sky underline" href="/termos">termos de uso</a> e a <a className="text-sky underline" href="/privacidade">privacidade</a> antes de cadastrar.</p>}
         <button disabled={busy} className="nuven-action w-full disabled:opacity-50">{busy ? "Aguarde…" : mode === "login" ? "Entrar na minha conta" : "Cadastrar e confirmar e-mail"}</button>
       </form>
-      <button type="button" disabled={busy} className="mt-4 block min-h-11 text-sky underline" onClick={async () => { if (!email.trim()) { setMessage("Preencha seu e-mail para reenviar a confirmação."); return; } setBusy(true); try { const { error } = await cloudClient().auth.resend({ type: "signup", email: email.trim(), options: { emailRedirectTo: "https://www.nuvembot.net/conta" } }); if (error) throw error; setMessage("Se o cadastro precisar de confirmação, confira seu e-mail e o spam."); } catch { setMessage("Não foi possível reenviar agora. Aguarde e tente novamente."); } finally { setBusy(false); } }}>Reenviar confirmação de e-mail</button>
+      <button type="button" disabled={busy} className="mt-4 block min-h-11 text-sky underline" onClick={resendConfirmation}>Reenviar confirmação de e-mail</button>
       {mode === "login" && <button type="button" disabled={busy} className="mt-4 min-h-11 text-sky underline" onClick={async () => { if (!email.trim()) { setMessage("Preencha seu e-mail para pedir a recuperação."); return; } setBusy(true); try {
         const { error } = await cloudClient().auth.resetPasswordForEmail(email.trim(), { redirectTo: "https://www.nuvembot.net/conta" });
         if (error) throw error;
