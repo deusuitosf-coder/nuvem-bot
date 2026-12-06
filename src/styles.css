@@ -59,3 +59,30 @@
   body:has(#quote-result) #quote-builder { margin: 0; padding: 0; max-width: none; border: 0; }
   body:has(#quote-result) #quote-result { margin: 0; padding: 1rem; border: 0; background: white; color: #142033; }
 }
+
+.nuven-action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  background: var(--color-sky);
+  color: var(--color-surface);
+  font-weight: 600;
+}
+
+.nuven-action:hover {
+  background: var(--color-navy);
+}
+
+.nuven-hero {
+  background: linear-gradient(130deg, var(--color-mist), #c7e4fa);
+}
+
+.nuven-board-grid {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-line) 1px, transparent 1px);
+  background-size: 16px 16px;
+}

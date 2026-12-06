@@ -1,101 +1,100 @@
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { AccountAccess } from "@/components/account-access";
 import { QuoteBuilder } from "@/components/quote-builder";
-import { ArrowRight, FileText, GitBranch, StickyNote, Cloud, Download, Mail } from "lucide-react";
+import { ArrowRight, Cloud, FileText, Layers, Lightbulb, Menu, Play, Target, Zap } from "lucide-react";
 
 export function NuvenHome({ children }: { children?: ReactNode }) {
+  function closeMenu(event: MouseEvent<HTMLAnchorElement>) {
+    const menu = event.currentTarget.closest("details");
+    if (menu) menu.open = false;
+  }
+
   function openQuote() {
     const details = document.getElementById("orcamento");
     if (details instanceof HTMLDetailsElement) details.open = true;
   }
   return (
     <main className="mx-auto max-w-6xl px-5 py-6 font-sans text-ink sm:px-8 sm:py-8">
-      <header className="flex flex-wrap items-center justify-between gap-5 border-b border-line pb-5">
-        <a href="/" aria-label="Nuven Bot — início" className="flex items-center gap-3 text-navy">
-          <img src="/nuven-logo.svg" alt="" width="72" height="72" className="h-16 w-16 sm:h-20 sm:w-20" />
-          <span className="font-display text-3xl leading-none sm:text-4xl">Nuven Bot<span className="mt-2 block font-sans text-xs tracking-widest text-sky">IDEIAS EM MOVIMENTO</span></span>
+      <header className="relative flex flex-wrap items-center justify-between gap-4 rounded-t-3xl bg-surface px-4 py-4 sm:px-7">
+        <a href="/" aria-label="Nuven Bot — início" className="flex items-center gap-3 font-display text-2xl font-bold text-navy">
+          <img src="/nuven-logo.svg" alt="" width="64" height="64" className="h-16 w-16" />
+          Nuven Bot
         </a>
-        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy">
-          <a href="#como-funciona" className="min-h-11 content-center">Como funciona</a>
-          <div className="flex items-center gap-3" aria-label="Acesso à conta">
-            <a href="#entrar" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 font-medium text-navy">Entrar</a>
-            <a href="#criar-conta" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 font-medium text-surface">Criar conta</a>
-          </div>
-          <a href="/documentos" className="min-h-11 content-center">Documentos</a>
-          <a href="#orcamento" onClick={openQuote} className="min-h-11 content-center">Orçamento</a>
-          <a href="/contato" className="min-h-11 content-center">Contato</a>
+        <nav aria-label="Navegação principal" className="hidden items-center gap-5 text-sm font-medium text-navy lg:flex">
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#servicos">Serviços</a>
+          <a href="/contato">Atendimento</a>
         </nav>
+        <details className="group lg:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-line px-3 text-navy [&::-webkit-details-marker]:hidden"><Menu size={20} /> Menu</summary>
+          <nav aria-label="Navegação para telas menores" className="absolute right-4 top-full z-10 grid rounded-xl border border-line bg-surface p-2 text-sm text-navy shadow-lg">
+            <a href="#como-funciona" onClick={closeMenu} className="content-center rounded-lg px-3 min-h-11 hover:bg-mist">Como funciona</a>
+            <a href="#servicos" onClick={closeMenu} className="content-center rounded-lg px-3 min-h-11 hover:bg-mist">Serviços</a>
+            <a href="/contato" className="content-center rounded-lg px-3 min-h-11 hover:bg-mist">Atendimento</a>
+          </nav>
+        </details>
+        <div className="flex flex-wrap items-center gap-2" aria-label="Acesso à conta">
+          <a href="#entrar" className="inline-flex min-h-11 items-center rounded-xl border border-sky px-4 font-medium text-navy">Entrar</a>
+          <a href="#criar-conta" className="nuven-action">Criar conta</a>
+        </div>
       </header>
 
-      <section className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:gap-14">
-        <div className="rise">
-          <p className="text-sm font-medium tracking-widest text-sky">UM ESPAÇO PARA TIRAR IDEIAS DO PAPEL</p>
-          <h1 className="mt-5 font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">Antes de investir seu dinheiro,<br /><span className="text-sky">explore sua ideia.</span></h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Um lugar para reunir notas, conectar etapas e organizar o trabalho. Comece com uma ideia e transforme-a em um plano mais claro.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="/nuvem" className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-navy px-6 py-3 font-medium text-surface">Explorar minha ideia <ArrowRight size={20} aria-hidden="true" /></a>
-            <a href="#como-funciona" className="inline-flex min-h-12 items-center rounded-xl border border-line bg-surface px-6 py-3 text-navy">Ver o que já funciona</a>
+      <section className="nuven-hero grid items-center gap-7 rounded-3xl px-5 py-8 sm:px-8 sm:py-12 lg:grid-cols-2 lg:px-10">
+        <div className="relative min-w-0">
+          <h1 className="max-w-lg font-display text-4xl leading-none font-bold text-navy sm:text-5xl lg:text-6xl">Suas ideias, com espaço para crescer.</h1>
+          <p className="mt-5 max-w-xs leading-relaxed text-ink">Organize notas, conecte etapas e planeje seu próximo passo.</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-2">
+            <a href="/nuvem#quadro" className="nuven-action">Testar o quadro <ArrowRight size={18} aria-hidden="true" /></a>
+            <img src="/nuvinha-prancheta.webp" width="192" height="144" alt="" className="mx-auto h-28 w-36 object-contain sm:h-36 sm:w-48" />
           </div>
-          <p className="mt-4 text-sm text-muted">As simulações ajudam a refletir. Não preveem o mercado nem garantem resultados.</p>
-          <p className="mt-4 text-lg font-medium text-sky">Demonstração aberta para explorar.</p><p className="mt-2 text-sm text-muted">Na conta confirmada, a análise por IA oferece até 2 testes de ideias e 1 de documento, sujeitos à ativação do provedor e aos limites do serviço. Um rascunho de orçamento não gera cobrança.</p>
+        </div>
+        <div className="relative min-w-0 rounded-2xl border border-line bg-surface shadow-lg">
+          <p className="flex items-center gap-2 rounded-t-2xl border-b border-line bg-mist px-4 py-3 font-medium text-navy"><Cloud size={19} aria-hidden="true" /> Quadro de ideias</p>
+          <ol className="grid gap-2 p-3 sm:grid-cols-3 sm:p-4">
+            {[
+              { Icon: Lightbulb, title: "Ideia", text: "Valide o tema e registre notas." },
+              { Icon: FileText, title: "Plano", text: "Defina etapas, recursos e prazo." },
+              { Icon: Target, title: "Próximo passo", text: "Execute a primeira ação do plano." },
+            ].map(({ Icon, title, text }) => <li key={title} className="flex min-w-0 items-start gap-3 rounded-xl border border-line px-3 py-3 sm:block">
+              <Icon className="shrink-0 rounded-lg bg-mist p-2 text-sky" size={34} aria-hidden="true" />
+              <div className="sm:mt-2"><p className="font-semibold leading-tight text-navy">{title}</p><p className="mt-1 text-sm text-muted">{text}</p></div>
+            </li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section id="servicos" className="rounded-b-3xl bg-surface px-5 py-8 sm:px-8 sm:py-10">
+        <h2 className="text-center font-display text-3xl font-bold text-navy sm:text-4xl">Escolha como começar</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+          {[
+            { Icon: Play, title: "Demonstração", text: "Abra o quadro e organize suas primeiras ideias.", value: "Grátis", detail: "Acesso ao quadro local", href: "/nuvem#quadro", action: "Abrir demonstração" },
+            { Icon: Zap, title: "Serviço simples", text: "Um serviço pontual para avançar com sua ideia.", value: "R$ 100", detail: "Referência por serviço", href: "#orcamento", action: "Pedir orçamento simples" },
+            { Icon: Layers, title: "Projeto personalizado", text: "Uma solução sob medida para seu objetivo.", value: "A partir de R$ 800", detail: "Referência inicial", href: "#orcamento", action: "Pedir orçamento personalizado" },
+          ].map(({ Icon, title, text, value, detail, href, action }) => <article key={title} className="flex min-w-0 flex-col rounded-2xl border border-line p-4">
+            <Icon size={35} className="rounded-lg bg-mist p-2 text-sky" aria-hidden="true" />
+            <h3 className="mt-3 font-display text-xl font-bold leading-tight text-navy">{title}</h3>
+            <p className="mt-2 mb-4 flex-1 text-sm leading-relaxed text-muted">{text}</p>
+            <div className="rounded-xl bg-mist px-3 py-3 text-center text-navy"><p className="font-display text-xl font-bold">{value}</p><p className="text-sm">{detail}</p></div>
+            <a href={href} onClick={href === "#orcamento" ? openQuote : undefined} className="mt-2 inline-flex min-h-11 items-center font-medium text-sky underline">{action}</a>
+          </article>)}
+        </div>
+        <p className="mt-5 text-center text-sm text-muted">Valores e escopo sujeitos à confirmação. O orçamento não gera cobrança.</p>
+      </section>
+
+      <section id="como-funciona" className="grid items-start gap-6 py-8 sm:py-10 lg:grid-cols-2">
+        <div className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
+          <h2 className="font-display text-3xl font-bold text-navy">Como funciona</h2>
+          <ul className="mt-4 grid gap-3 leading-relaxed text-muted">
+            <li><a href="/nuvem#quadro" className="font-medium text-sky underline">Quadro</a>. Crie notas e conexões, salve neste navegador e exporte uma cópia em JSON.</li>
+            <li><a href="/conta" className="font-medium text-sky underline">Minha conta</a>. Guarde projetos na nuvem e compartilhe por e-mail.</li>
+            <li><a href="/documentos" className="font-medium text-sky underline">Documentos</a>. Extraia texto de PDF e TXT.</li>
+            <li><a href="/nuvem#calculadora" className="font-medium text-sky underline">Simulação</a>. Explore cenários para refletir sobre sua ideia.</li>
+          </ul>
+          <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-navy">Com conta confirmada, até 2 testes de ideias e 1 de documento com IA, conforme a disponibilidade do provedor e os limites do serviço.</p>
         </div>
         <AccountAccess embedded />
       </section>
 
-      <section aria-label="Formas de trabalhar" className="mb-4 grid gap-5 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-3">
-        {[
-          { Icon: StickyNote, title: "Experimente primeiro", text: "Abra o quadro de demonstração e organize suas primeiras notas." },
-          { Icon: Cloud, title: "Continue na sua conta", text: "Use projetos na nuvem para retomar o trabalho em outro aparelho." },
-          { Icon: Download, title: "Guarde uma cópia", text: "Exporte o quadro em JSON para manter uma cópia com você." },
-        ].map(({ Icon, title, text }) => <article key={title} className="flex min-w-0 gap-3"><Icon size={22} className="mt-1 shrink-0 text-sky" aria-hidden="true" /><div><h2 className="font-medium text-navy">{title}</h2><p className="mt-2 text-sm leading-relaxed text-muted">{text}</p></div></article>)}
-      </section>
-      <section id="como-funciona" className="border-t border-line py-12">
-        <p className="text-sm tracking-widest text-sky">O QUE VOCÊ PODE FAZER HOJE</p>
-        <h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Menos ideias espalhadas. Mais clareza.</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {[
-            { Icon: StickyNote, title: "Capture e organize", action: "Abrir notas e caixas", href: "/nuvem#quadro", body: "Crie notas e caixas com comandos simples. Organize o conteúdo e consulte um resumo do que está no quadro." },
-            { Icon: GitBranch, title: "Conecte suas ideias", action: "Abrir quadro de conexões", href: "/nuvem#quadro", body: "Ligue notas e caixas em diagramas. A demonstração também inclui cenários calculados, sem prever o mercado." },
-            { Icon: FileText, title: "Guarde e leve com você", action: "Abrir quadro e backups", href: "/nuvem#quadro", body: "O quadro salva neste navegador. Exporte um backup JSON ou acrescente um backup ao quadro sem substituir as notas atuais." },
-          ].map(({ Icon, title, body, action, href }) => <article key={title} className="rounded-2xl border border-line bg-surface p-6"><Icon className="text-sky" size={28} aria-hidden="true" /><h3 className="mt-4 text-xl font-medium text-navy">{title}</h3><p className="mt-3 leading-relaxed text-muted">{body}</p><a href={href} className="mt-4 inline-flex min-h-11 items-center gap-2 font-medium text-sky underline">{action}<ArrowRight size={16} aria-hidden="true" /></a></article>)}
-        </div>
-        <p className="mt-8 rounded-xl bg-mist p-5 text-sm leading-relaxed text-navy">O quadro de demonstração salva neste navegador. Em Minha conta, crie projetos privados na nuvem e conceda acesso por e-mail. Em Documentos, extraia texto de PDF e TXT. IA e pagamentos dependem da ativação do provedor; não há cobrança automática ativa.</p>
-      </section>
-
-      <figure className="my-4 overflow-hidden rounded-3xl border border-line bg-surface">
-        <img src="/nuven-equipe.webp" alt="Ilustração de três profissionais organizando ideias e documentos ao redor de um computador" width="1200" height="660" loading="lazy" className="aspect-video w-full object-cover" />
-        <figcaption className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"><div><p className="font-medium text-navy">Uma ideia ganha forma quando o trabalho fica claro.</p><p className="mt-2 text-sm text-muted">Imagem ilustrativa gerada por IA. Não representa clientes reais.</p></div><div className="rounded-xl bg-mist p-4 text-navy"><p className="text-xs tracking-widest text-sky">EXEMPLO DE PEDIDO</p><p className="mt-2 font-medium">12 documentos · 48 páginas</p><a href="#orcamento" className="mt-2 inline-block text-sm underline">Montar meu orçamento</a></div></figcaption>
-      </figure>
-
-      <section id="para-quem" className="border-t border-line py-12">
-        <h2 className="font-display text-3xl text-navy sm:text-4xl">Um próximo passo para cada rotina.</h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            ["Autônomos", "Separe pedidos, entregas e etapas de cada trabalho."],
-            ["Lojas e pequenos negócios", "Planeje uma promoção e organize as ações antes de investir."],
-            ["Equipes e empresas", "Mapeie processos e visualize as prioridades de um projeto."],
-            ["Professores e estudantes", "Conecte assuntos, monte resumos e planeje trabalhos."],
-            ["Criadores de conteúdo", "Reúna pautas, roteiros e ideias para suas publicações."],
-            ["Documentos", "Organize a lista de documentos, o total de páginas e o escopo do seu pedido de orçamento. Leia PDF e TXT. Para análise por IA: 1 teste grátis por conta, até 3 páginas e 6.000 caracteres, quando o provedor for ativado."],
-          ].map(([title, body]) => <article key={title} className="min-w-0 break-inside-avoid border-t border-line pt-4"><h3 className="font-display text-2xl leading-snug text-sky">{title}</h3><p className="mt-2 leading-relaxed text-muted">{body}</p><a href={title === "Documentos" ? "/documentos" : "/conta"} className="mt-3 inline-flex min-h-11 items-center text-sky underline">{title === "Documentos" ? "Abrir documentos" : "Abrir meus projetos"}</a></article>)}
-        </div>
-      </section>
-      <section className="grid gap-6 border-t border-line py-12 sm:grid-cols-2" aria-label="Escolha por onde começar">
-        <article className="rounded-2xl bg-mist p-6"><h2 className="font-display text-2xl text-navy">Explore um cenário</h2><p className="mt-3 leading-relaxed text-muted">Ajuste a mudança e veja como os cenários demonstrativos respondem. Use a conta como ponto de reflexão.</p><a href="/nuvem#calculadora" className="mt-4 inline-flex min-h-11 items-center text-navy underline">Abrir simulação</a></article>
-        <article className="rounded-2xl bg-mist p-6"><h2 className="font-display text-2xl text-navy">Organize no quadro</h2><p className="mt-3 leading-relaxed text-muted">Crie notas, conecte ideias e leve um backup. O conteúdo fica salvo neste navegador.</p><a href="/nuvem#quadro" className="mt-4 inline-flex min-h-11 items-center text-navy underline">Abrir meu quadro</a></article>
-      </section>
-      <section id="duvidas" className="grid gap-8 border-t border-line py-12 lg:grid-cols-2">
-        <div><p className="text-xs font-medium tracking-widest text-sky">ANTES DE COMEÇAR</p><h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Tudo mais claro, desde o primeiro passo.</h2><p className="mt-4 leading-relaxed text-muted">Escolha como quer trabalhar. Aqui você encontra as diferenças entre a demonstração, sua conta e os serviços sob orçamento.</p><a href="/contato" className="mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-sky underline">Falar com o atendimento <Mail size={18} aria-hidden="true" /></a></div>
-        <div className="divide-y divide-line rounded-2xl border border-line bg-surface px-5">
-          {[
-            ["Preciso instalar alguma coisa?", "Não. O Nuven Bot funciona pelo navegador. Use o mesmo endereço no celular e no computador."],
-            ["Onde minhas notas ficam salvas?", "O quadro de demonstração salva neste navegador. Os projetos da sua conta ficam na nuvem. Você também pode exportar um JSON do quadro; esse arquivo não é um backup completo da conta."],
-            ["Como funciona a análise por IA?", "Ela depende de conta confirmada, configuração do provedor e limites de uso. O texto só é enviado para análise quando você solicita. Confira as respostas antes de usá-las."],
-            ["Gerar um orçamento já faz uma cobrança?", "Não. O rascunho ajuda a definir o escopo. Qualquer contratação precisa de confirmação do pedido, do preço e das condições de entrega."],
-            ["Posso compartilhar um projeto?", "Na sua conta, o dono do projeto pode conceder leitura ou edição a um e-mail. A pessoa precisa entrar na própria conta para acessar o projeto compartilhado."],
-          ].map(([question, answer]) => <details key={question} className="py-3"><summary className="min-h-11 cursor-pointer content-center pr-3 font-medium leading-relaxed text-navy">{question}</summary><p className="pb-3 pt-3 text-sm leading-relaxed text-muted">{answer}</p></details>)}
-        </div>
-      </section>
       <details id="orcamento" className="rounded-3xl border border-line bg-mist p-5 sm:p-8">
         <summary className="inline-flex min-h-12 cursor-pointer items-center rounded-xl bg-navy px-6 py-3 font-medium text-surface">Fazer orçamento</summary>
         <QuoteBuilder />

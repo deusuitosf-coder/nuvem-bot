@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 const origin = "http://127.0.0.1:8081";
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 try {
-  for (const width of [1280, 390, 320]) {
+  for (const width of [1280, 768, 390, 320]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, locale: "pt-BR" });
     const page = await context.newPage();
     const errors = [];
@@ -29,7 +29,14 @@ try {
         await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).waitFor();
         await page.screenshot({ path: `/workspace/screenshots/public-home-${width}.png`, fullPage: false });
       }
-      if (path === "/contato") assert.ok(await page.locator('a[href="mailto:contato@nuvembot.net"]').count() > 0);
+      if (path === "/contato") {
+        assert.ok(await page.locator('a[href="mailto:contato@nuvembot.net"]').count() > 0);
+        await page.getByLabel("Assunto", { exact: true }).selectOption("Orçamento");
+        await page.getByLabel("Protocolo (opcional)", { exact: true }).fill("12345");
+        await page.getByLabel("Mensagem", { exact: true }).fill("Exemplo de pedido");
+        assert.equal(await page.locator("form").evaluate(form => form.checkValidity()), true);
+        await page.getByRole("button", { name: "Preparar e-mail", exact: true }).waitFor();
+      }
       console.log(`OK ${width}px ${path}`);
     }
     for (const path of links) {
@@ -46,7 +53,7 @@ try {
     await page.getByRole("heading", { name: "Vamos encontrar o caminho.", exact: true }).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
     await page.getByRole("link", { name: "Voltar ao início", exact: true }).click();
-    await page.getByRole("heading", { name: /Antes de investir seu dinheiro/ }).waitFor();
+    await page.getByRole("heading", { name: /Suas ideias, com espaço para crescer/ }).waitFor();
     assert.deepEqual(errors, []);
     await context.close();
   }

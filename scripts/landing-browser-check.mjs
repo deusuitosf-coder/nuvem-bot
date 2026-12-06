@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 try {
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 768, 390]) {
     const context = await browser.newContext({ locale: "pt-BR", viewport: { width, height: 844 } });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto("http://127.0.0.1:8081/", { waitUntil: "networkidle" });
-    await page.getByRole("heading", { name: /Antes de investir seu dinheiro/ }).waitFor();
+    await page.getByRole("heading", { name: /Suas ideias, com espaço para crescer/ }).waitFor();
     const preserved = '{"notes":[],"boxes":[],"arrows":[]}';
     await page.evaluate((raw) => localStorage.setItem("nuven-bot:quadro:v1", raw), preserved);
     await page.reload({ waitUntil: "networkidle" });
@@ -16,12 +16,12 @@ try {
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
     const brand = page.getByRole("link", { name: "Nuven Bot — início", exact: true });
     assert.ok(await brand.locator("img").evaluate((el) => el.getBoundingClientRect().width) >= 64);
-    const photo = page.locator('img[src="/nuven-equipe.webp"]');
+    const photo = page.locator('img[src="/nuvinha-prancheta.webp"]');
     await photo.scrollIntoViewIfNeeded();
     await photo.evaluate((img) => img.decode());
     await page.evaluate(() => scrollTo(0, 0));
     await page.screenshot({ path: `/workspace/screenshots/home-${width}.png`, fullPage: true, caret: "initial" });
-    assert.doesNotMatch(await page.locator("body").innerText(), /R\$/);
+    assert.match(await page.locator("#servicos").innerText(), /Grátis[\s\S]*R\$ 100[\s\S]*R\$ 800/);
     await page.getByText("Fazer orçamento", { exact: true }).click();
     await page.getByLabel("Empresa ou projeto (opcional)", { exact: true }).fill("Exemplo de empresa");
     await page.getByLabel("Quantidade de serviços", { exact: true }).fill("3");
@@ -41,7 +41,7 @@ try {
     assert.match(await page.locator("#quote-result").innerText(), /800,00/);
     assert.match(await page.locator("#quote-result").innerText(), /Nenhum pedido foi enviado/);
     await page.locator("#quote-result").screenshot({ path: `/workspace/screenshots/quote-${width}.png`, caret: "initial" });
-    await page.getByRole("link", { name: "Explorar minha ideia", exact: true }).click();
+    await page.getByRole("link", { name: "Testar o quadro", exact: true }).click();
     await page.locator("#quadro-chat:not(:disabled)").waitFor();
     assert.equal(new URL(page.url()).pathname, "/nuvem");
     assert.deepEqual(errors, []);

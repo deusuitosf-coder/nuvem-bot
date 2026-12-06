@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 export function InformationPage({ title, children }: { title: string; children: ReactNode }) {
   return <main className="mx-auto max-w-3xl px-5 py-8 font-sans text-ink">
-    <a href="/" className="inline-flex min-h-11 items-center font-display text-3xl text-navy">Nuven Bot</a>
+    <a href="/" className="inline-flex min-h-11 items-center gap-3 font-display text-2xl font-bold text-navy"><img src="/nuven-logo.svg" alt="" width="48" height="48" />Nuven Bot</a>
     <h1 className="mt-8 font-display text-4xl text-navy">{title}</h1>
     <div className="mt-6 space-y-6 leading-relaxed text-muted">{children}</div>
   </main>;

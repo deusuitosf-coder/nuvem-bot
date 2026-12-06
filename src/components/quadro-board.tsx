@@ -74,12 +74,12 @@ export function QuadroBot() {
   const byId = new Map(items.map((item) => [item.id, item]));
 
   return (
-    <section id="quadro" className="mt-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
-      <h2 className="font-display text-xl text-navy">Quadro</h2>
+    <section id="quadro" className="mt-4 min-w-0 rounded-3xl border border-line bg-surface p-3 shadow-sm sm:p-5">
+      <h2 className="font-display text-2xl text-navy">Quadro de ideias</h2>
       <p role="status" className="mt-2 text-sm text-muted">{storageMessage}</p>
       <button type="button" disabled={!ready} onClick={exportBoard} className="mt-3 min-h-11 rounded-xl border border-line px-4 text-sm text-navy disabled:opacity-50">Exportar quadro JSON</button>
       <label className="mt-3 block text-sm text-navy">Adicionar backup JSON ao quadro
-        <input type="file" accept=".json,application/json" disabled={!ready} className="mt-2 block w-full text-sm" onChange={async (event) => {
+        <input type="file" accept=".json,application/json" disabled={!ready} className="mt-2 block w-full min-w-0 text-sm" onChange={async (event) => {
           const file = event.currentTarget.files?.[0];
           event.currentTarget.value = "";
           if (!file) return;
@@ -96,7 +96,7 @@ export function QuadroBot() {
       </label>
       <p className="mt-1 text-sm leading-relaxed text-muted">O pedido chama uma ferramenta. O quadro muda. Os números do exemplo são fictícios.</p>
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
-        <div className="relative min-h-80 overflow-auto rounded-[var(--radius-card)] border border-line bg-bg" role="region" aria-label="Quadro de notas">
+        <div className="nuven-board-grid relative h-72 min-w-0 overflow-auto rounded-2xl border border-line sm:h-[28rem]" role="region" aria-label="Quadro de notas">
           <div className="relative h-[28rem] min-w-[44rem]">
             <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
               {board.arrows.map((arrow) => {
@@ -122,8 +122,9 @@ export function QuadroBot() {
             ))}
           </div>
         </div>
-        <div className="flex min-h-80 flex-col rounded-[var(--radius-card)] border border-line bg-bg p-3">
-          <div className="flex flex-1 flex-col gap-2 overflow-auto" aria-live="polite">
+        <div className="flex min-w-0 flex-col rounded-2xl border border-line bg-mist p-3">
+          <h3 className="mb-2 font-display text-xl text-navy">Nuvinha</h3>
+          <div className="flex max-h-48 flex-col gap-2 overflow-auto break-words" aria-live="polite">
             {log.map((line, index) => (
               <p key={`${line.who}-${index}`} className={`rounded-xl px-3 py-2 text-sm leading-relaxed ${line.who === "bot" ? "bg-surface text-navy" : "bg-navy text-surface"}`}>
                 {line.text}
@@ -149,7 +150,7 @@ export function QuadroBot() {
                 className="mt-1 min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base"
               />
             </label>
-            <button type="submit" disabled={!ready || !draft.trim()} className="min-h-11 rounded-xl bg-navy px-4 text-sm text-surface disabled:opacity-50">
+            <button type="submit" disabled={!ready || !draft.trim()} className="nuven-action disabled:opacity-50">
               Enviar
             </button>
           </form>

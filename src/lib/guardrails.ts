@@ -23,6 +23,7 @@ export function screenMessage(text: string) {
 }
 
 export function plainText(value: string, max: number) {
+  // eslint-disable-next-line no-control-regex -- Strip literal control characters from input.
   return value.replace(/[<>\u0000-\u001F]/g, "").slice(0, max);
 }
 
