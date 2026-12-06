@@ -85,7 +85,9 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
         <div className="rounded-3xl border border-line bg-surface p-5 sm:p-7">
           <h2 className="font-display text-3xl font-bold text-navy">Como funciona</h2>
           <ul className="mt-4 grid gap-3 leading-relaxed text-muted">
-            <li><a href="/nuvem#quadro" className="font-medium text-sky underline">Quadro</a>. Crie notas e conexões, salve neste navegador e exporte uma cópia em JSON.</li>
+            <li><a href="/nuvem#capturar" className="font-medium text-sky underline">Capture e organize</a>. Escreva uma ideia e transforme em nota.</li>
+            <li><a href="/nuvem#conectar" className="font-medium text-sky underline">Conecte suas ideias</a>. Escolha duas ideias e ligue uma à outra.</li>
+            <li><a href="/nuvem#guardar" className="font-medium text-sky underline">Guarde e leve com você</a>. Baixe ou importe uma cópia do quadro.</li>
             <li><a href="/conta" className="font-medium text-sky underline">Minha conta</a>. Guarde projetos na nuvem e compartilhe por e-mail.</li>
             <li><a href="/documentos" className="font-medium text-sky underline">Documentos</a>. Extraia texto de PDF e TXT.</li>
             <li><a href="/nuvem#calculadora" className="font-medium text-sky underline">Simulação</a>. Explore cenários para refletir sobre sua ideia.</li>
