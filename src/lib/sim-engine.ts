@@ -34,8 +34,8 @@ export type SimResult = {
   feed: { round: number; adhesion: number; posts: { name: string; line: string }[] }[];
 };
 
-const AGENTS = 1000;
-const ROUNDS = 4;
+export const AGENTS = 1000;
+export const ROUNDS = 4;
 const ORDER: Stance[] = ["rejeita", "resiste", "adere"];
 const OTHERS: [GroupId, number][] = [
   ["fiel", 22],

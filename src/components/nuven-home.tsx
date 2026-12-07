@@ -1,3 +1,4 @@
+import { AGENTS, ROUNDS } from "@/lib/sim-engine";
 import type { ReactNode } from "react";
 import { AccountAccess } from "@/components/account-access";
 import { QuoteBuilder } from "@/components/quote-builder";
@@ -53,6 +54,20 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
             </ol>
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="simulacao-titulo" className="my-5 rounded-2xl border border-line bg-mist p-5 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+        <div>
+          <h2 id="simulacao-titulo" className="font-display text-2xl leading-tight text-navy sm:text-3xl">
+            {AGENTS.toLocaleString("pt-BR")} agentes virtuais em {ROUNDS} rodadas
+          </h2>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+            Veja como perfis simulados reagem ao mesmo cenário e acompanhe a adesão a cada rodada.
+          </p>
+        </div>
+        <a href="/nuvem#demonstracao-agentes" className="nuven-action mt-4 shrink-0 sm:mt-0">
+          Ver agentes em ação <ArrowRight size={18} aria-hidden="true" />
+        </a>
       </section>
 
       <section id="servicos" aria-labelledby="servicos-title" className="py-10 sm:py-12">
