@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { AccountAccess } from "@/components/account-access";
 import { QuoteBuilder } from "@/components/quote-builder";
-import { ArrowRight, FileText, GitBranch, StickyNote, Cloud, Download, Mail } from "lucide-react";
+import { ArrowRight, Check, ClipboardList, FileText, GitBranch, Layers, Lightbulb, Mail, Play, StickyNote } from "lucide-react";
 
 export function NuvenHome({ children }: { children?: ReactNode }) {
   function openQuote() {
@@ -10,45 +10,75 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
   }
   return (
     <main className="mx-auto max-w-6xl px-5 py-6 font-sans text-ink sm:px-8 sm:py-8">
-      <header className="flex flex-wrap items-center justify-between gap-5 border-b border-line pb-5">
-        <a href="/" aria-label="Nuven Bot — início" className="flex items-center gap-3 text-navy">
-          <img src="/nuven-logo.svg" alt="" width="72" height="72" className="h-16 w-16 sm:h-20 sm:w-20" />
-          <span className="font-display text-3xl leading-none sm:text-4xl">Nuven Bot<span className="mt-2 block font-sans text-xs tracking-widest text-sky">IDEIAS EM MOVIMENTO</span></span>
+      <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 pb-5">
+        <a href="/" aria-label="Nuven Bot — início" className="flex items-center gap-2.5 text-navy">
+          <img src="/nuven-logo.svg" alt="" width="40" height="40" />
+          <span className="font-display text-2xl">Nuven Bot</span>
         </a>
-        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy">
+        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-navy">
           <a href="#como-funciona" className="min-h-11 content-center">Como funciona</a>
-          <div className="flex items-center gap-3" aria-label="Acesso à conta">
-            <a href="#entrar" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4 font-medium text-navy">Entrar</a>
-            <a href="#criar-conta" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 font-medium text-surface">Criar conta</a>
-          </div>
-          <a href="/documentos" className="min-h-11 content-center">Documentos</a>
-          <a href="#orcamento" onClick={openQuote} className="min-h-11 content-center">Orçamento</a>
-          <a href="/contato" className="min-h-11 content-center">Contato</a>
+          <a href="#servicos" className="min-h-11 content-center">Serviços</a>
+          <a href="/contato" className="min-h-11 content-center">Atendimento</a>
+          <a href="#entrar" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-surface px-4">Entrar</a>
+          <a href="#criar-conta" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-surface">Criar conta</a>
         </nav>
       </header>
 
-      <section className="grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-2 lg:gap-14">
-        <div className="rise">
-          <p className="text-sm font-medium tracking-widest text-sky">UM ESPAÇO PARA TIRAR IDEIAS DO PAPEL</p>
-          <h1 className="mt-5 font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">Antes de investir seu dinheiro,<br /><span className="text-sky">explore sua ideia.</span></h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Um lugar para reunir notas, conectar etapas e organizar o trabalho. Comece com uma ideia e transforme-a em um plano mais claro.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href="/nuvem" className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-navy px-6 py-3 font-medium text-surface">Explorar minha ideia <ArrowRight size={20} aria-hidden="true" /></a>
-            <a href="#como-funciona" className="inline-flex min-h-12 items-center rounded-xl border border-line bg-surface px-6 py-3 text-navy">Ver o que já funciona</a>
-          </div>
-          <p className="mt-4 text-sm text-muted">As simulações ajudam a refletir. Não preveem o mercado nem garantem resultados.</p>
-          <p className="mt-4 text-lg font-medium text-sky">Demonstração aberta para explorar.</p><p className="mt-2 text-sm text-muted">Na conta confirmada, a análise por IA oferece até 2 testes de ideias e 1 de documento, sujeitos à ativação do provedor e aos limites do serviço. Um rascunho de orçamento não gera cobrança.</p>
+      <section className="grid items-center gap-7 rounded-3xl border border-line bg-mist p-5 sm:p-9 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+        <div className="min-w-0">
+          <h1 className="max-w-md font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">Suas ideias, com espaço para crescer.</h1>
+          <p className="mt-4 max-w-sm leading-relaxed text-muted">Organize notas, conecte etapas e planeje seu próximo passo.</p>
+          <a href="/nuvem#quadro" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-navy px-4 py-3 font-medium text-surface">
+            Experimentar o quadro <ArrowRight size={18} aria-hidden="true" />
+          </a>
         </div>
-        <AccountAccess embedded />
+        <div className="flex min-w-0 flex-col items-center gap-3 sm:flex-row sm:items-end">
+          <img src="/nuvem-piloto.webp" alt="Nuvinha com uma prancheta" width="205" height="234" className="w-24 rounded-2xl sm:w-28 lg:w-32" />
+          <div className="w-full min-w-0 rounded-2xl border border-line bg-surface p-3 shadow-sm sm:p-4">
+            <p className="flex items-center gap-2 border-b border-line pb-3 text-sm font-semibold text-navy">
+              <ClipboardList size={18} aria-hidden="true" /> Exemplo de quadro
+            </p>
+            <ol className="mt-3 grid gap-2 text-navy min-[500px]:grid-cols-3">
+              {[
+                { title: "Ideia", detail: "Organizar uma feira", Icon: Lightbulb },
+                { title: "Plano", detail: "Listar tarefas e responsáveis", Icon: ClipboardList },
+                { title: "Próximo passo", detail: "Convidar a equipe", Icon: Check },
+              ].map(({ title, detail, Icon }) => (
+                <li key={title} className="min-w-0 rounded-xl border border-line bg-bg p-3">
+                  <Icon size={18} className="text-sky" aria-hidden="true" />
+                  <p className="mt-2 text-sm font-semibold">{title}</p>
+                  <p className="mt-1 break-words text-xs leading-relaxed text-muted">{detail}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
       </section>
 
-      <section aria-label="Formas de trabalhar" className="mb-4 grid gap-5 rounded-2xl border border-line bg-surface p-6 sm:grid-cols-3">
-        {[
-          { Icon: StickyNote, title: "Experimente primeiro", text: "Abra o quadro de demonstração e organize suas primeiras notas." },
-          { Icon: Cloud, title: "Continue na sua conta", text: "Use projetos na nuvem para retomar o trabalho em outro aparelho." },
-          { Icon: Download, title: "Guarde uma cópia", text: "Exporte o quadro em JSON para manter uma cópia com você." },
-        ].map(({ Icon, title, text }) => <article key={title} className="flex min-w-0 gap-3"><Icon size={22} className="mt-1 shrink-0 text-sky" aria-hidden="true" /><div><h2 className="font-medium text-navy">{title}</h2><p className="mt-2 text-sm leading-relaxed text-muted">{text}</p></div></article>)}
+      <section id="servicos" aria-labelledby="servicos-title" className="py-10 sm:py-12">
+        <h2 id="servicos-title" className="text-center font-display text-3xl text-navy sm:text-4xl">Escolha como começar</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {[
+            { Icon: Play, title: "Demonstração", description: "Conheça o quadro e pratique como organizar suas ideias.", price: "Grátis", detail: "Quadro de demonstração", label: "Abrir demonstração", href: "/nuvem#quadro" },
+            { Icon: ClipboardList, title: "Serviço simples", description: "Planeje um serviço pontual para organizar sua ideia.", price: "R$ 100", detail: "por serviço", label: "Ver orçamento simples", href: "#orcamento" },
+            { Icon: Layers, title: "Projeto personalizado", description: "Descreva seu objetivo e o que precisa ser entregue.", price: "R$ 800", detail: "valor inicial, sob orçamento", label: "Ver orçamento de projeto", href: "#orcamento" },
+          ].map(({ Icon, title, description, price, detail, label, href }) => (
+            <article key={title} className="flex min-w-0 flex-col rounded-2xl border border-line bg-surface p-5 text-navy">
+              <h3 className="flex items-center gap-2 font-semibold"><Icon size={20} className="shrink-0 text-sky" aria-hidden="true" />{title}</h3>
+              <p className="mb-4 mt-2 flex-1 text-sm leading-relaxed text-muted">{description}</p>
+              <div className="rounded-xl bg-mist px-3 py-4 text-center">
+                <p className="font-display text-3xl">{price}</p>
+                <p className="mt-1 text-xs text-muted">{detail}</p>
+              </div>
+              <a href={href} onClick={href === "#orcamento" ? openQuote : undefined} className="mt-2 inline-flex min-h-11 items-center justify-center gap-2 text-center text-sm font-medium text-navy underline">
+                {label} <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4 text-center text-sm text-muted">Valores e escopo sujeitos à confirmação. O orçamento é uma estimativa.</p>
       </section>
+
       <section id="como-funciona" className="border-t border-line py-12">
         <p className="text-sm tracking-widest text-sky">O QUE VOCÊ PODE FAZER HOJE</p>
         <h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Menos ideias espalhadas. Mais clareza.</h2>
@@ -62,10 +92,7 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
         <p className="mt-8 rounded-xl bg-mist p-5 text-sm leading-relaxed text-navy">O quadro de demonstração salva neste navegador. Em Minha conta, crie projetos privados na nuvem e conceda acesso por e-mail. Em Documentos, extraia texto de PDF e TXT. IA e pagamentos dependem da ativação do provedor; não há cobrança automática ativa.</p>
       </section>
 
-      <figure className="my-4 overflow-hidden rounded-3xl border border-line bg-surface">
-        <img src="/nuven-equipe.webp" alt="Ilustração de três profissionais organizando ideias e documentos ao redor de um computador" width="1200" height="660" loading="lazy" className="aspect-video w-full object-cover" />
-        <figcaption className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6"><div><p className="font-medium text-navy">Uma ideia ganha forma quando o trabalho fica claro.</p><p className="mt-2 text-sm text-muted">Imagem ilustrativa gerada por IA. Não representa clientes reais.</p></div><div className="rounded-xl bg-mist p-4 text-navy"><p className="text-xs tracking-widest text-sky">EXEMPLO DE PEDIDO</p><p className="mt-2 font-medium">12 documentos · 48 páginas</p><a href="#orcamento" className="mt-2 inline-block text-sm underline">Montar meu orçamento</a></div></figcaption>
-      </figure>
+      <div className="my-8"><AccountAccess embedded /></div>
 
       <section id="para-quem" className="border-t border-line py-12">
         <h2 className="font-display text-3xl text-navy sm:text-4xl">Um próximo passo para cada rotina.</h2>
