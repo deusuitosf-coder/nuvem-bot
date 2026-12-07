@@ -3,8 +3,8 @@ import { Download, Printer } from "lucide-react";
 import { quoteDraft, quoteText, quoteRegistrationScope, type QuoteInput } from "@/lib/quote";
 import { cloudClient } from "@/lib/nuven-cloud";
 
-export function QuoteBuilder() {
-  const [input, setInput] = useState<QuoteInput>({ company: "", service: "simples", units: 1, documents: 0, pages: 0, complexity: "padrao", deadline: "", description: "" });
+export function QuoteBuilder({ service }: { service: QuoteInput["service"] }) {
+  const [input, setInput] = useState<QuoteInput>({ company: "", service, units: 1, documents: 0, pages: 0, complexity: "padrao", deadline: "", description: "" });
   const [draft, setDraft] = useState<ReturnType<typeof quoteDraft> | null>(null);
   const [error, setError] = useState("");
   const [registration, setRegistration] = useState("");
@@ -31,7 +31,7 @@ export function QuoteBuilder() {
   }
   return <section id="quote-builder" className="border-t border-line py-12">
     <p className="text-sm tracking-widest text-sky">SEU ESCOPO, ANTES DO PREÇO FINAL</p>
-    <h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Monte seu pedido de orçamento.</h2>
+    <h1 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Monte seu pedido de orçamento.</h1>
     <p className="mt-4 max-w-2xl leading-relaxed text-muted">Diga o que precisa, veja a base de preço e guarde um rascunho. Os dados ficam nesta página até você escolher registrar o pedido na sua conta. Nada é cobrado automaticamente.</p>
     <form onSubmit={(event) => { event.preventDefault(); try { setDraft(quoteDraft(input)); setError(""); } catch (err) { setError(err instanceof Error ? err.message : "Confira os campos."); } }} className="mt-8 grid gap-5 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-2 sm:p-8">
       <label className="text-sm font-medium text-navy">Empresa ou projeto (opcional)<input className={field} maxLength={120} value={input.company} onChange={(e) => update("company", e.target.value)} autoComplete="organization" /></label>

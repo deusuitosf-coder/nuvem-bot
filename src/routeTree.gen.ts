@@ -19,6 +19,7 @@ import { Route as MedicaoRouteImport } from './routes/medicao'
 import { Route as NuvemRouteImport } from './routes/nuvem'
 import { Route as OrcamentoRouteImport } from './routes/orcamento'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as QuadroRouteImport } from './routes/quadro'
 import { Route as SimuladorRouteImport } from './routes/simulador'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as VersoesRouteImport } from './routes/versoes'
@@ -73,6 +74,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuadroRoute = QuadroRouteImport.update({
+  id: '/quadro',
+  path: '/quadro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SimuladorRoute = SimuladorRouteImport.update({
   id: '/simulador',
   path: '/simulador',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/nuvem': typeof NuvemRoute
   '/orcamento': typeof OrcamentoRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/quadro': typeof QuadroRoute
   '/simulador': typeof SimuladorRoute
   '/termos': typeof TermosRoute
   '/versoes': typeof VersoesRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/nuvem': typeof NuvemRoute
   '/orcamento': typeof OrcamentoRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/quadro': typeof QuadroRoute
   '/simulador': typeof SimuladorRoute
   '/termos': typeof TermosRoute
   '/versoes': typeof VersoesRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/nuvem': typeof NuvemRoute
   '/orcamento': typeof OrcamentoRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/quadro': typeof QuadroRoute
   '/simulador': typeof SimuladorRoute
   '/termos': typeof TermosRoute
   '/versoes': typeof VersoesRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/nuvem'
     | '/orcamento'
     | '/privacidade'
+    | '/quadro'
     | '/simulador'
     | '/termos'
     | '/versoes'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/nuvem'
     | '/orcamento'
     | '/privacidade'
+    | '/quadro'
     | '/simulador'
     | '/termos'
     | '/versoes'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/nuvem'
     | '/orcamento'
     | '/privacidade'
+    | '/quadro'
     | '/simulador'
     | '/termos'
     | '/versoes'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   NuvemRoute: typeof NuvemRoute
   OrcamentoRoute: typeof OrcamentoRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  QuadroRoute: typeof QuadroRoute
   SimuladorRoute: typeof SimuladorRoute
   TermosRoute: typeof TermosRoute
   VersoesRoute: typeof VersoesRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/quadro': {
+      id: '/quadro'
+      path: '/quadro'
+      fullPath: '/quadro'
+      preLoaderRoute: typeof QuadroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/simulador': {
       id: '/simulador'
       path: '/simulador'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   NuvemRoute: NuvemRoute,
   OrcamentoRoute: OrcamentoRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  QuadroRoute: QuadroRoute,
   SimuladorRoute: SimuladorRoute,
   TermosRoute: TermosRoute,
   VersoesRoute: VersoesRoute,

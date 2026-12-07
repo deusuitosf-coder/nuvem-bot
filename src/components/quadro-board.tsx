@@ -34,7 +34,7 @@ const guides = [
   },
 ] as const;
 
-export function QuadroBot() {
+export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" | "guardar" }) {
   const [board, setBoard] = useState<Board>(emptyBoard);
   const boardRef = useRef(board);
   boardRef.current = board;
@@ -134,12 +134,12 @@ export function QuadroBot() {
 
   return (
     <section id="quadro" className="mt-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
-      <h2 className="font-display text-xl text-navy">Quadro</h2>
+      <h2 className="font-display text-xl text-navy">Área de trabalho</h2>
       <p role="status" className="mt-2 text-sm text-muted">{storageMessage}</p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        {guides.map((guide) => (
+        {guides.filter(guide => guide.id === task).map((guide) => (
           <section id={guide.id} key={guide.id} className="min-w-0 rounded-xl border border-line bg-bg p-4">
-            <h3 className="font-display text-lg text-navy">{guide.title}</h3>
+            
             <p className="mt-1 text-sm text-muted">{guide.description}</p>
             <form className="mt-3 grid gap-3" onSubmit={(event) => submitGuide(event, guide)}>
               {guide.questions.map((question, index) => (
@@ -154,8 +154,8 @@ export function QuadroBot() {
           </section>
         ))}
       </div>
-      <section id="guardar" className="mt-4 rounded-xl border border-line bg-bg p-4">
-      <h3 className="font-display text-lg text-navy">Guarde e leve com você</h3>
+      {task === "guardar" && <section id="guardar" className="mt-4 rounded-xl border border-line bg-bg p-4">
+      
       <p className="mt-1 text-sm text-muted">Baixe uma cópia para depois abrir em outro aparelho.</p>
       <form className="mt-3 grid gap-2" onSubmit={(event) => {
         event.preventDefault();
@@ -188,7 +188,7 @@ export function QuadroBot() {
           }
         }} />
       </label>
-      </section>
+      </section>}
       <p className="mt-4 text-sm leading-relaxed text-muted">O pedido chama uma ferramenta. O quadro muda. Os números do exemplo são fictícios.</p>
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
         <div className="relative max-h-[32rem] min-h-80 overflow-auto rounded-[var(--radius-card)] border border-line bg-bg" role="region" aria-label="Quadro de notas">

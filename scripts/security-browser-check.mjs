@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 const hostileParent = createServer((_req, res) => {
   res.setHeader("Content-Type", "text/html");
-  res.end('<iframe src="http://127.0.0.1:8081/nuvem"></iframe>');
+  res.end('<iframe src="http://127.0.0.1:8081/quadro?atividade=guardar"></iframe>');
 });
 await new Promise((resolve, reject) => { hostileParent.once("error", reject); hostileParent.listen(8082, "127.0.0.1", resolve); });
 try {
@@ -14,7 +14,7 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
-  const response = await page.goto("http://127.0.0.1:8081/nuvem", { waitUntil: "networkidle" });
+  const response = await page.goto("http://127.0.0.1:8081/quadro?atividade=guardar", { waitUntil: "networkidle" });
   assert.equal(response.status(), 200);
   const headers = response.headers();
   assert.equal(headers["x-content-type-options"], "nosniff");
@@ -55,7 +55,7 @@ try {
   cdp.on("Audits.issueAdded", ({ issue }) => issues.push(issue));
   await parent.goto("http://127.0.0.1:8082/", { waitUntil: "networkidle" });
   assert.ok(issues.some((issue) => issue.details.contentSecurityPolicyIssueDetails?.violatedDirective.startsWith("frame-ancestors")), JSON.stringify(issues));
-  assert.equal(await parent.frameLocator("iframe").getByRole("heading", { name: "Quadro", exact: true }).count(), 0);
+  assert.equal(await parent.frameLocator("iframe").getByRole("heading", { name: "Guarde e leve com você", exact: true }).count(), 0);
   await framing.close();
   console.log("Security checks passed: real response headers, stored-XSS escaping, inline-handler blocking and hostile-frame blocking.");
 } finally {
