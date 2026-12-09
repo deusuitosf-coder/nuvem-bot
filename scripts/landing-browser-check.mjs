@@ -25,7 +25,7 @@ try {
     assert.equal(await services.getByRole("article").count(), 3);
     assert.match(await services.innerText(), /Grátis[\s\S]*R\$ 100[\s\S]*R\$ 800/);
     await services.getByRole("link", { name: "Ver orçamento simples" }).click();
-    assert.equal(new URL(page.url()).hash, "#orcamento");
+    assert.equal(new URL(page.url()).pathname, "/orcamento");
     await page.getByLabel("Empresa ou projeto (opcional)", { exact: true }).fill("Exemplo de empresa");
     await page.getByLabel("Quantidade de serviços", { exact: true }).fill("3");
     await page.getByLabel("O que você precisa receber?", { exact: true }).fill("Organizar uma demanda simples");
@@ -44,9 +44,10 @@ try {
     assert.match(await page.locator("#quote-result").innerText(), /800,00/);
     assert.match(await page.locator("#quote-result").innerText(), /Nenhum pedido foi enviado/);
     await page.locator("#quote-result").screenshot({ path: `/workspace/screenshots/quote-${width}.png`, caret: "initial" });
+    await page.getByRole("link", { name: "Voltar ao início" }).click();
     await page.getByRole("link", { name: "Experimentar o quadro", exact: true }).click();
     await page.locator("#quadro-chat:not(:disabled)").waitFor();
-    assert.equal(new URL(page.url()).pathname, "/nuvem");
+    assert.equal(new URL(page.url()).pathname, "/quadro");
     assert.deepEqual(errors, []);
     await context.close();
     console.log(`Landing and quote checks passed at ${width}px`);

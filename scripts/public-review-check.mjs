@@ -10,13 +10,21 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    const paths = ["/", "/conta", "/documentos", "/nuvem", "/contato", "/termos", "/privacidade"];
+    const paths = ["/", "/conta", "/documentos", "/nuvem", "/contato", "/termos", "/privacidade", "/orcamento", "/conta?modo=cadastro", "/jornal", "/medicao", "/apresentacao", "/versoes", "/simulador", "/quadro", ...["capturar","conectar","guardar"].map(k => "/quadro?atividade=" + k)];
+    const headings = new Set();
     const links = new Set();
     for (const path of paths) {
       const response = await page.goto(origin + path, { waitUntil: "networkidle" });
       assert.equal(response.status(), 200, path);
       assert.ok((await page.locator("body").innerText()).length > 100, path);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false, `${width}px overflow at ${path}`);
+      const heading = (await page.locator("h1").first().innerText()).trim();
+      assert.ok(!headings.has(heading), "Título repetido: " + path);
+      headings.add(heading);
+      if (path.startsWith("/quadro")) {
+        assert.equal(await page.getByText("Nuvinha responde", { exact: true }).count(), 0);
+        assert.equal(await page.locator("#capturar, #conectar, #guardar").count(), path.includes("?") ? 1 : 0);
+      }
       for (const href of await page.locator("a[href]").evaluateAll(es => es.map(e => e.getAttribute("href")))) {
         if (href.startsWith("/")) links.add(href.split("#")[0]);
         if (href.startsWith("#")) assert.equal(await page.locator(`[id="${href.slice(1)}"]`).count(), 1, `Missing anchor ${path}${href}`);
@@ -25,8 +33,13 @@ try {
       if (path === "/") {
         await page.getByRole("link", { name: "Criar conta", exact: true }).click();
         await page.getByRole("button", { name: "Cadastrar e confirmar e-mail", exact: true }).waitFor();
+        assert.equal(new URL(page.url()).search, "?modo=cadastro");
+        assert.equal(await page.evaluate(() => scrollY), 0);
+        await page.goto(origin);
         await page.getByRole("link", { name: "Entrar", exact: true }).click();
         await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).waitFor();
+        assert.equal(await page.evaluate(() => scrollY), 0);
+        await page.goto(origin);
         await page.screenshot({ path: `/workspace/screenshots/public-home-${width}.png`, fullPage: false });
       }
       if (path === "/contato") assert.ok(await page.locator('a[href="mailto:contato@nuvembot.net"]').count() > 0);

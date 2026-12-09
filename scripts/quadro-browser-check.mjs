@@ -10,7 +10,7 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
-    await page.goto("http://127.0.0.1:8081/nuvem", { waitUntil: "networkidle" });
+    await page.goto("http://127.0.0.1:8081/nuvem#quadro", { waitUntil: "networkidle" });
     await page.getByRole("status").filter({ hasText: "Salvo neste navegador" }).waitFor();
     await page.locator("#quadro-chat").fill("Crie uma nota: Projeto seguro");
     await page.getByRole("button", { name: "Enviar", exact: true }).click();
@@ -20,6 +20,7 @@ try {
     await page.reload({ waitUntil: "networkidle" });
     await page.getByRole("status").filter({ hasText: "Salvo neste navegador" }).waitFor();
     assert.equal(await notes.count(), 1, "note must survive reload");
+    await page.getByRole("link", { name: "Guarde e leve com você", exact: true }).click();
     const [download] = await Promise.all([
       page.waitForEvent("download"),
       page.getByRole("button", { name: "Exportar quadro JSON" }).click(),
@@ -35,16 +36,19 @@ try {
     const capture = page.locator("#capturar");
     const connect = page.locator("#conectar");
     const backupGuide = page.locator("#guardar");
+    await page.getByRole("link", { name: "Capture e organize", exact: true }).click();
     await capture.getByLabel("Qual ideia você quer tirar da cabeça?").fill("Feira de livros");
     await capture.getByLabel("O que precisa de atenção primeiro?").fill("Encontrar um espaço");
     await capture.getByLabel("Qual é o menor passo que você pode dar?").fill("Perguntar na biblioteca");
     await capture.getByRole("button", { name: "Criar notas organizadas" }).click();
     await capture.getByRole("status").filter({ hasText: "Comece por: Perguntar na biblioteca" }).waitFor();
+    await page.getByRole("link", { name: "Conecte suas ideias", exact: true }).click();
     await connect.getByLabel("O que provoca a situação?").fill("Pouca divulgação");
     await connect.getByLabel("Que efeito isso produz?").fill("Poucos visitantes");
     await connect.getByLabel("Que solução você quer tentar?").fill("Convidar turmas vizinhas");
     await connect.getByRole("button", { name: "Montar mapa de conexões" }).click();
     await connect.getByRole("status").filter({ hasText: "Convidar turmas vizinhas" }).waitFor();
+    await page.getByRole("link", { name: "Guarde e leve com você", exact: true }).click();
     await backupGuide.getByLabel("Que nome você quer dar à cópia?").fill("Feira de livros");
     const [guidedDownload] = await Promise.all([
       page.waitForEvent("download"),

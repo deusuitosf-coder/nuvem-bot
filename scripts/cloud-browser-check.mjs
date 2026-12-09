@@ -114,7 +114,7 @@ try {
     await page.screenshot({ path: "/workspace/screenshots/documents-" + width + ".png", fullPage: true, caret: "initial" });
     await page.goto("http://127.0.0.1:8081/conta", { waitUntil: "networkidle" });
     await page.goto("http://127.0.0.1:8081/#orcamento", { waitUntil: "networkidle" });
-    await page.getByText("Fazer orçamento", { exact: true }).click();
+    await page.waitForURL("**/orcamento");
     await page.getByLabel("Data desejada (a confirmar)", { exact: true }).fill("2026-12-10");
     await page.getByLabel("O que você precisa receber?", { exact: true }).fill("Organizar uma ideia e confirmar o escopo antes de contratar.");
     await page.getByRole("button", { name: "Gerar rascunho de orçamento", exact: true }).click();

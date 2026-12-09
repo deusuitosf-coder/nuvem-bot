@@ -35,7 +35,7 @@ function Documents() {
         setResult(data.text); setMessage("Análise concluída. Confira os pontos importantes no documento original.");
       } catch (error) { setMessage(error instanceof Error ? error.message : "Não foi possível analisar agora."); } finally { setBusy(false); }
     }}>{busy ? "Aguarde…" : "Solicitar análise por IA"}</button>
-    {(pages > 3 || text.length > 6000) && <p className="mt-4 text-sm text-muted">Este documento excede o teste gratuito. <a href="/#orcamento" className="text-sky underline">Monte um pedido de orçamento.</a></p>}
+    {(pages > 3 || text.length > 6000) && <p className="mt-4 text-sm text-muted">Este documento excede o teste gratuito. <a href="/orcamento" className="text-sky underline">Monte um pedido de orçamento.</a></p>}
     {message && <p role="status" className="mt-5 rounded-xl bg-mist p-4 text-navy">{message}</p>}
     {result && <section className="mt-8 rounded-2xl border border-line bg-surface p-6"><h2 className="font-display text-2xl text-navy">Resumo e próximos passos</h2><p className="mt-4 whitespace-pre-wrap leading-relaxed">{result}</p><p className="mt-4 text-sm text-muted">Resposta gerada por IA; pode conter erros. Não substitui análise profissional.</p></section>}
   </main>;

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { decimalText, plainText, savedReports } from "@/lib/guardrails";
 import { agentChecks, bends, boardFrom, chiefText, readSeed, runSir, sectors, seedGraph } from "@/lib/nuvem-bot";
 import { copy, sayRisk, sayVerdict, type Lang } from "@/lib/nuvem-lang";
-import { QuadroBot } from "@/components/quadro-board";
+
 
 export const Route = createFileRoute("/nuvem")({
   head: () => ({ meta: [{ title: "Nuven Bot" }] }),
@@ -111,13 +111,23 @@ function sentence(decision: string, change: number) {
 }
 
 function NuvemPage() {
+  useEffect(() => {
+    function openLegacyBoard() {
+      const key = window.location.hash.slice(1);
+      if (["quadro", "capturar", "conectar", "guardar"].includes(key)) window.location.replace(key === "quadro" ? "/quadro" : "/quadro?atividade=" + key);
+    }
+    openLegacyBoard();
+    window.addEventListener("hashchange", openLegacyBoard);
+    return () => window.removeEventListener("hashchange", openLegacyBoard);
+  }, []);
   const [seed, setSeed] = useState<string>(sectors[0].seed);
   const [sector, setSector] = useState<SectorId>(sectors[0].id);
+  const [showResult, setShowResult] = useState(false);
   const [move, setMove] = useState(15);
   const [sensitive, setSensitive] = useState(40);
   const [decision, setDecision] = useState<string>(decisions[0]);
-  const read = { ...readSeed(seed), change: move, sensitive, decision };
-  const result = simulate({ ...read, sector });
+  const read = { ...readSeed(seed), sector, change: move, sensitive, decision };
+  const result = simulate(read);
   const board = boardFrom(read);
   const graph = seedGraph(seed, result.lines);
   const [picked, setPicked] = useState("decisao");
@@ -168,7 +178,7 @@ function NuvemPage() {
     <main className="mx-auto min-h-screen max-w-3xl px-4 py-6 font-sans sm:px-8 sm:py-10">
       <header className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <a href="/nuvem" className="flex items-center gap-3 text-navy" aria-label="Nuven Bot — início"><img src="/nuven-logo.svg" alt="" width="64" height="64" className="h-14 w-14 sm:h-16 sm:w-16" /><span className="font-display text-3xl sm:text-4xl">Nuven Bot</span></a>
+          <a href="/" className="flex items-center gap-3 text-navy" aria-label="Nuven Bot — início"><img src="/nuven-logo.svg" alt="" width="64" height="64" className="h-14 w-14 sm:h-16 sm:w-16" /><span className="font-display text-3xl sm:text-4xl">Nuven Bot</span></a>
           <div className="flex gap-1">
             {(["pt", "en", "es"] as const).map((item) => (
               <button
@@ -190,44 +200,6 @@ function NuvemPage() {
           <p className="mt-4 text-base leading-relaxed text-muted">{text.sub}</p>
         </div>
       </header>
-      <section key={`${sector}-${lang}`} className="rise mt-6 rounded-[var(--radius-card)] bg-navy p-5 text-surface sm:p-6">
-        <p className="text-xs tracking-[0.14em] text-mist">{text.voice}</p>
-        <p className="word-in mt-3 font-display text-5xl leading-none sm:text-6xl">{sayVerdict(lang, board.answer)}</p>
-        <p className="mt-3 text-sm text-mist">{text.sectors[sectorIndex]} · {text.change} {board.change}%</p>
-        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
-          <p><span className="block font-display text-3xl">{board.adhesion}%</span><span className="text-xs text-mist">{text.adhere}</span></p>
-          <p><span className="block font-display text-3xl">{board.resistance}%</span><span className="text-xs text-mist">{text.resist}</span></p>
-          <p><span className="block font-display text-3xl">{board.rejection}%</span><span className="text-xs text-mist">{text.reject}</span></p>
-        </div>
-        <p className="mt-4 text-sm text-mist">{text.range(board.low, board.high)}</p>
-        <p className="mt-1 text-sm text-mist">{text.scenes(board.pode, board.espere, board.nao, board.cuidado)}</p>
-        <p className="mt-1 text-sm text-mist">{text.risk(board.risks.length > 0 ? board.risks.map((item) => sayRisk(lang, item)).join(", ") : text.none)}</p>
-      </section>
-      <section className="mt-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
-        <h2 className="font-display text-xl text-navy">{text.demo}</h2>
-        <ol className="mt-3 grid gap-3">
-          <li>
-            <p className="text-sm font-medium text-navy">{text.d1}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d1b}</p>
-          </li>
-          <li>
-            <p className="text-sm font-medium text-navy">{text.d2}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d2b(sayVerdict(lang, board.answer))}</p>
-          </li>
-          <li>
-            <p className="text-sm font-medium text-navy">{text.d3}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d3b(board.adhesion, board.resistance, board.rejection)}</p>
-          </li>
-          <li>
-            <p className="text-sm font-medium text-navy">{text.d4}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d4b}</p>
-          </li>
-          <li>
-            <p className="text-sm font-medium text-navy">{text.d5}</p>
-            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d5b}</p>
-          </li>
-        </ol>
-      </section>
       <p className="mt-6 text-xs font-medium tracking-[0.14em] text-muted">{text.sector}</p>
       <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {sectors.map((item, index) => (
@@ -289,12 +261,53 @@ function NuvemPage() {
           <input type="range" min={0} max={100} value={sensitive} onChange={(event) => setSensitive(Number(event.target.value))} className="mt-2 w-full" />
         </label>
       </section>
+      <button type="button" aria-expanded={showResult} onClick={() => setShowResult(value => !value)} className="my-3 min-h-12 rounded-xl bg-navy px-5 text-surface">{showResult ? { pt: "Ocultar resultado", en: "Hide result", es: "Ocultar resultado" }[lang] : { pt: "Ver resultado da simulação", en: "View simulation result", es: "Ver resultado de la simulación" }[lang]}</button>
+      {showResult && <>
+      <section key={`${sector}-${lang}`} className="rise mt-6 rounded-[var(--radius-card)] bg-navy p-5 text-surface sm:p-6">
+        <p className="text-xs tracking-[0.14em] text-mist">{text.voice}</p>
+        <p className="word-in mt-3 font-display text-5xl leading-none sm:text-6xl">{sayVerdict(lang, board.answer)}</p>
+        <p className="mt-3 text-sm text-mist">{text.sectors[sectorIndex]} · {text.change} {board.change}%</p>
+        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-white/15 pt-4">
+          <p><span className="block font-display text-3xl">{board.adhesion}%</span><span className="text-xs text-mist">{text.adhere}</span></p>
+          <p><span className="block font-display text-3xl">{board.resistance}%</span><span className="text-xs text-mist">{text.resist}</span></p>
+          <p><span className="block font-display text-3xl">{board.rejection}%</span><span className="text-xs text-mist">{text.reject}</span></p>
+        </div>
+        <p className="mt-4 text-sm text-mist">{text.range(board.low, board.high)}</p>
+        <p className="mt-1 text-sm text-mist">{text.scenes(board.pode, board.espere, board.nao, board.cuidado)}</p>
+        <p className="mt-1 text-sm text-mist">{text.risk(board.risks.length > 0 ? board.risks.map((item) => sayRisk(lang, item)).join(", ") : text.none)}</p>
+      </section>
+      <section className="mt-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
+        <h2 className="font-display text-xl text-navy">{text.demo}</h2>
+        <ol className="mt-3 grid gap-3">
+          <li>
+            <p className="text-sm font-medium text-navy">{text.d1}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d1b}</p>
+          </li>
+          <li>
+            <p className="text-sm font-medium text-navy">{text.d2}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d2b(sayVerdict(lang, board.answer))}</p>
+          </li>
+          <li>
+            <p className="text-sm font-medium text-navy">{text.d3}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d3b(board.adhesion, board.resistance, board.rejection)}</p>
+          </li>
+          <li>
+            <p className="text-sm font-medium text-navy">{text.d4}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d4b}</p>
+          </li>
+          <li>
+            <p className="text-sm font-medium text-navy">{text.d5}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink">{text.d5b}</p>
+          </li>
+        </ol>
+      </section>
+      </>}
       <section className="mt-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
         <h2 className="font-display text-xl text-navy">{text.payTitle}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink">{text.payBody}</p>
         <p className="mt-2 text-sm leading-relaxed text-muted">{text.payHow}</p>
       </section>
-      <QuadroBot />
+      <a href="/quadro" className="mt-4 inline-flex min-h-11 items-center text-navy underline">Abrir meu quadro de ideias</a>
       <section id="demonstracao-agentes" aria-labelledby="titulo-demonstracao-agentes" className="mt-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
         <h2 id="titulo-demonstracao-agentes" className="font-display text-2xl text-navy">Agentes em ação</h2>
         <p className="mt-2 text-navy"><strong>{result.agents.toLocaleString("pt-BR")} agentes virtuais</strong> em {result.rounds} rodadas neste cenário.</p>

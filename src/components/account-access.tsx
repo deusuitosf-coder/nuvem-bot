@@ -5,10 +5,10 @@ import { CloudWorkspace } from "@/components/cloud-workspace";
 import { CloudAnalysis } from "@/components/cloud-analysis";
 import { CloudQuotes } from "@/components/cloud-quotes";
 
-export function AccountAccess({ embedded = false }: { embedded?: boolean }) {
+export function AccountAccess({ embedded = false, initialMode = "login" }: { embedded?: boolean; initialMode?: "signup" | "login" }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
-  const [mode, setMode] = useState<"login" | "signup">("login");
+  const [mode, setMode] = useState<"login" | "signup">(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
@@ -35,9 +35,9 @@ export function AccountAccess({ embedded = false }: { embedded?: boolean }) {
   const Title = embedded ? "h2" : "h1";
   return <section id="acesso" aria-label="Conta e projetos" className={embedded ? "scroll-mt-6 rounded-3xl border border-line bg-surface p-5 font-sans text-ink shadow-sm sm:p-7" : "mx-auto max-w-5xl px-5 py-8 font-sans text-ink"}>
     <span id="entrar" /><span id="criar-conta" />
-    {!embedded && <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6"><a href="/" className="flex items-center gap-3 font-display text-3xl text-navy"><img src="/nuven-logo.svg" alt="" width="56" height="56" />Nuven Bot</a><a href="/nuvem#quadro" className="min-h-11 content-center text-sky underline">Meu quadro local</a></header>}
+    {!embedded && <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6"><a href="/" className="flex items-center gap-3 font-display text-3xl text-navy"><img src="/nuven-logo.svg" alt="" width="56" height="56" />Nuven Bot</a><a href="/quadro" className="min-h-11 content-center text-sky underline">Meu quadro local</a></header>}
     {embedded && <p className="text-xs font-medium tracking-widest text-sky">SEU ESPAÇO DE TRABALHO</p>}
-    <Title className={embedded ? "mt-3 font-display text-3xl text-navy" : "mt-8 font-display text-4xl text-navy"}>{embedded ? "Entre ou crie sua conta" : "Sua conta. Um espaço por projeto."}</Title>
+    <Title className={embedded ? "mt-3 font-display text-3xl text-navy" : "mt-8 font-display text-4xl text-navy"}>{embedded ? "Entre ou crie sua conta" : user ? "Meus projetos" : mode === "signup" ? "Crie sua conta" : "Entre na sua conta"}</Title>
     <p className="mt-3 text-sm leading-relaxed text-muted">{embedded ? "Acesse seus projetos na nuvem e organize o próximo passo." : "Os projetos da conta ficam na nuvem. Suas notas anteriores continuam no quadro local; copie um backup apenas se desejar."}</p>
     {!ready ? <p role="status" className="mt-6">Conferindo sessão…</p> : user ? embedded ? <div className="mt-6"><p className="text-muted">Conectado como {user.email}</p><a href="/conta" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-navy px-5 text-surface">Abrir meus projetos</a></div> : <>
       <div className="mt-6 flex flex-wrap items-center gap-4"><p className="text-sm text-muted">Conectado como {user.email}</p><button disabled={busy} className="min-h-11 rounded-xl border border-line px-4 text-navy" onClick={async () => { setBusy(true); try {
