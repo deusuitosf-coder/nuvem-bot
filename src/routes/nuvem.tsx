@@ -308,6 +308,20 @@ function NuvemPage() {
         <p className="mt-2 text-sm leading-relaxed text-muted">{text.payHow}</p>
       </section>
       <a href="/quadro" className="mt-4 inline-flex min-h-11 items-center text-navy underline">Abrir meu quadro de ideias</a>
+      <section id="demonstracao-agentes" aria-labelledby="titulo-demonstracao-agentes" className="mt-4 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+        <h2 id="titulo-demonstracao-agentes" className="font-display text-2xl text-navy">Agentes em ação</h2>
+        <p className="mt-2 text-navy"><strong>{result.agents.toLocaleString("pt-BR")} agentes virtuais</strong> em {result.rounds} rodadas neste cenário.</p>
+        <p className="mt-2 text-sm text-muted">A demonstração calcula como perfis simulados reagem às condições informadas. Os resultados descrevem este cenário.</p>
+        <h3 className="mt-4 font-semibold text-navy">Adesão a cada rodada</h3>
+        <ol className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {result.feed.map(({ round, adhesion }) => (
+            <li key={round} className="rounded-xl bg-mist p-3 text-navy">
+              <span className="block text-sm">Rodada {round}</span>
+              <strong>{adhesion}% de adesão</strong>
+            </li>
+          ))}
+        </ol>
+      </section>
       <details className="mt-6">
         <summary className="min-h-11 cursor-pointer text-sm text-navy">{text.more}</summary>
       {sector === "lancamento" ? <CurvePanel title="A curva" note="Adesão em 4 rodadas. Não diz se o produto vira fenômeno." result={result} adopt="Eu experimento." stop={["Eu espero para ver.", "Eu não compro."]} /> : null}
