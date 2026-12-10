@@ -32,7 +32,7 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
 
       <section className="grid items-center gap-7 rounded-3xl border border-line bg-mist p-5 sm:p-9 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="min-w-0">
-          <h1 className="max-w-md font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">Suas ideias, com espaço para crescer.</h1>
+          <h1 className="max-w-md font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">E se suas ideias ganhassem um espaço para se conectar? <span className="block">Nuvem Bot, a sua melhor conexão.</span></h1>
           <p className="mt-4 max-w-sm leading-relaxed text-muted">Organize notas, conecte etapas e planeje seu próximo passo.</p>
           <a href="/quadro" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-navy px-4 py-3 font-medium text-surface">
             Experimentar o quadro <ArrowRight size={18} aria-hidden="true" />
@@ -145,7 +145,7 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
 
       <section className="my-8 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-navy p-6 text-surface sm:p-8"><div><p className="text-xs tracking-widest text-mist">VAMOS ORGANIZAR O PRÓXIMO PASSO</p><h2 className="mt-3 font-display text-3xl">Uma ideia de cada vez.</h2><p className="mt-3 max-w-xl leading-relaxed text-mist">Explore o quadro, conheça os documentos ou converse sobre o serviço de que você precisa.</p></div><a href="/contato" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-surface px-5 font-medium text-navy">Entrar em contato <ArrowRight size={18} aria-hidden="true" /></a></section>
       {children}
-      <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-muted"><div><p>Nuven Bot · Ideias com espaço para crescer.</p><p className="mt-2">Desenvolvido com apoio do ChatGPT.</p></div><a href="/nuvem" className="min-h-11 content-center text-navy">Acessar demonstração →</a></footer>
+      <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-muted"><div><p>Nuvem Bot</p><p className="mt-2">Desenvolvido com apoio do ChatGPT.</p></div><a href="/nuvem" className="min-h-11 content-center text-navy">Acessar demonstração →</a></footer>
     </main>
   );
 }

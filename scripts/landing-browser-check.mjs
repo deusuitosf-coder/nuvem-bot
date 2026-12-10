@@ -8,7 +8,7 @@ try {
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto("http://127.0.0.1:8081/", { waitUntil: "networkidle" });
-    await page.getByRole("heading", { name: /Suas ideias, com espaço para crescer/ }).waitFor();
+    await page.getByRole("heading", { name: /E se suas ideias ganhassem um espaço para se conectar/ }).waitFor();
     const preserved = '{"notes":[],"boxes":[],"arrows":[]}';
     await page.evaluate((raw) => localStorage.setItem("nuven-bot:quadro:v1", raw), preserved);
     await page.reload({ waitUntil: "networkidle" });

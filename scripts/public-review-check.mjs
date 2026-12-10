@@ -59,7 +59,7 @@ try {
     await page.getByRole("heading", { name: "Vamos encontrar o caminho.", exact: true }).waitFor();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
     await page.getByRole("link", { name: "Voltar ao início", exact: true }).click();
-    await page.getByRole("heading", { name: /Suas ideias, com espaço para crescer/ }).waitFor();
+    await page.getByRole("heading", { name: /E se suas ideias ganhassem um espaço para se conectar/ }).waitFor();
     assert.deepEqual(errors, []);
     await context.close();
   }
