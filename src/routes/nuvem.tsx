@@ -1,3 +1,4 @@
+import { NuvinhaAtividade, pintarAtividade } from "@/components/nuvinha-atividade";
 import { simulate, type SimResult, type SectorId } from "@/lib/sim-engine";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -133,6 +134,7 @@ function NuvemPage() {
   const [picked, setPicked] = useState("decisao");
   const [saved, setSaved] = useState<{ at: string; label: string }[]>([]);
   const [who, setWho] = useState(result.lines[0]?.name ?? "");
+  const [answering, setAnswering] = useState(false);
   const [question, setQuestion] = useState("");
   const [said, setSaid] = useState("");
   const [lang, setLang] = useState<Lang>("pt");
@@ -402,14 +404,20 @@ function NuvemPage() {
         <button
           type="button"
           className="mt-3 min-h-11 rounded-xl border border-line px-4 text-sm text-navy"
-          onClick={() => {
+          disabled={answering}
+          onClick={async () => {
+            setAnswering(true);
+            setSaid("");
+            await pintarAtividade();
             const voice = result.lines.find((line) => line.name === (who || result.lines[0]?.name)) ?? result.lines[0];
             setSaid(voice ? `${voice.name}: ${voice.line}` : "");
+            setAnswering(false);
           }}
         >
           Perguntar
         </button>
-        {said ? <p className="mt-2 text-base text-navy">{said}</p> : null}
+        <NuvinhaAtividade escrevendo={answering} mensagem={answering ? "Preparando sua resposta…" : ""} />
+        {said ? <p role="status" className="mt-2 text-base text-navy">{said}</p> : null}
         <p className="mt-2 text-sm text-muted">A pergunta não muda a frase. Não é um chat.</p>
       </section>
       <ol className="mt-6 grid gap-4">

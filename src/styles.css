@@ -59,3 +59,8 @@
   body:has(#quote-result) #quote-builder { margin: 0; padding: 0; max-width: none; border: 0; }
   body:has(#quote-result) #quote-result { margin: 0; padding: 1rem; border: 0; background: white; color: #142033; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nuvinha-lapis { animation: nuvinha-anota .55s ease-in-out infinite alternate; }
+  @keyframes nuvinha-anota { to { transform: translate(-3px, 2px); } }
+}

@@ -1,3 +1,4 @@
+import { NuvinhaAtividade, pintarAtividade } from "@/components/nuvinha-atividade";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BOARD_STORAGE_KEY, mergeBoards, parseBoard, serializeBoard } from "@/lib/quadro-storage";
 import { plainText } from "@/lib/guardrails";
@@ -81,14 +82,21 @@ export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" |
     { who: "bot", text: "Peça notas, um diagrama ou a análise de um faturamento fictício. Eu não prevejo o mercado." },
   ]);
 
-  function send(value: string) {
-    if (!ready) return;
+  const [working, setWorking] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function send(value: string) {
+    if (!ready || working) return;
     const clean = plainText(value, 400);
     if (!clean) return;
-    const turn = runTurn(clean, board);
+    setWorking(true);
+    setFailed(false);
+    try {
+      await pintarAtividade();
+      const turn = runTurn(clean, boardRef.current);
     setBoard(turn.board);
     setLog((current) => [...current, { who: "voce", text: clean }, { who: "bot", text: turn.said }]);
     setDraft("");
+    } catch { setDraft(clean); setFailed(true); } finally { setWorking(false); }
   }
 
   const [guideResult, setGuideResult] = useState<Record<string, string>>({});
@@ -148,7 +156,7 @@ export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" |
                   <input required maxLength={guide.id === "conectar" ? 68 : 96} name={String(index)} className="mt-1 min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base" />
                 </label>
               ))}
-              <button disabled={!ready} className="min-h-11 rounded-xl bg-navy px-4 text-sm text-surface disabled:opacity-50">{guide.action}</button>
+              <button disabled={!ready || working} className="min-h-11 rounded-xl bg-navy px-4 text-sm text-surface disabled:opacity-50">{guide.action}</button>
             </form>
             <p role="status" className="mt-2 break-words text-sm text-navy">{guideResult[guide.id]}</p>
           </section>
@@ -169,11 +177,11 @@ export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" |
         <label className="text-sm text-navy">Que nome você quer dar à cópia?
           <input name="nome" maxLength={60} placeholder="Meu projeto" className="mt-1 min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base" />
         </label>
-        <button type="submit" disabled={!ready} className="mt-3 min-h-11 rounded-xl border border-line px-4 text-sm text-navy disabled:opacity-50">Exportar quadro JSON</button>
+        <button type="submit" disabled={!ready || working} className="mt-3 min-h-11 rounded-xl border border-line px-4 text-sm text-navy disabled:opacity-50">Exportar quadro JSON</button>
       </form>
       <p role="status" className="mt-2 break-words text-sm text-navy">{guideResult.guardar}</p>
       <label className="mt-3 block text-sm text-navy">Adicionar backup JSON ao quadro
-        <input type="file" accept=".json,application/json" disabled={!ready} className="mt-2 block w-full text-sm" onChange={async (event) => {
+        <input type="file" accept=".json,application/json" disabled={!ready || working} className="mt-2 block w-full text-sm" onChange={async (event) => {
           const file = event.currentTarget.files?.[0];
           event.currentTarget.value = "";
           if (!file) return;
@@ -225,6 +233,8 @@ export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" |
               </p>
             ))}
           </div>
+          <NuvinhaAtividade escrevendo={working} mensagem={working ? "Preparando sua resposta…" : ""} />
+          {failed && <p role="alert">Não foi possível concluir o pedido.</p>}
           <form
             className="mt-3 grid gap-2"
             onSubmit={(event) => {
@@ -236,7 +246,7 @@ export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" |
               Pedido
               <input
                 id="quadro-chat"
-                disabled={!ready}
+                disabled={!ready || working}
                 maxLength={400}
                 placeholder="Crie uma nota: minha ideia"
                 value={draft}
@@ -244,8 +254,8 @@ export function QuadroBot({ task }: { task: "quadro" | "capturar" | "conectar" |
                 className="mt-1 min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-base"
               />
             </label>
-            <button type="submit" disabled={!ready || !draft.trim()} className="min-h-11 rounded-xl bg-navy px-4 text-sm text-surface disabled:opacity-50">
-              Enviar
+            <button type="submit" disabled={!ready || working || !draft.trim()} className="min-h-11 rounded-xl bg-navy px-4 text-sm text-surface disabled:opacity-50">
+              {failed ? "Tentar novamente" : "Enviar"}
             </button>
           </form>
           <div className="mt-2 grid gap-2">
