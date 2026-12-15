@@ -5,7 +5,7 @@ import appCss from "../styles.css?url";
 import { InformationLinks } from "@/components/site-information";
 import { NetworkNotice } from "@/components/network-notice";
 
-const APP_NAME = "Nuven Bot";
+const APP_NAME = "Nuvem Bot";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -28,7 +28,7 @@ export const Route = createRootRoute({
       },
     ],
   }),
-  notFoundComponent: () => <main className="mx-auto max-w-3xl px-5 py-16 text-ink"><a href="/" className="font-display text-3xl text-navy">Nuven Bot</a><p className="mt-10 text-sm tracking-widest text-sky">PÁGINA NÃO ENCONTRADA</p><h1 className="mt-4 font-display text-4xl text-navy">Vamos encontrar o caminho.</h1><p className="mt-5 leading-relaxed text-muted">Este endereço pode ter mudado ou estar incompleto. Volte ao início para acessar seus projetos e os serviços disponíveis.</p><div className="mt-8 flex flex-wrap gap-4"><a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-navy px-5 text-surface">Voltar ao início</a><a href="/contato" className="inline-flex min-h-12 items-center rounded-xl border border-line px-5 text-navy">Pedir ajuda</a></div></main>,
+  notFoundComponent: () => <main className="mx-auto max-w-3xl px-5 py-16 text-ink"><a href="/" className="font-display text-3xl text-navy">Nuvem Bot</a><p className="mt-10 text-sm tracking-widest text-sky">PÁGINA NÃO ENCONTRADA</p><h1 className="mt-4 font-display text-4xl text-navy">Vamos encontrar o caminho.</h1><p className="mt-5 leading-relaxed text-muted">Este endereço pode ter mudado ou estar incompleto. Volte ao início para acessar seus projetos e os serviços disponíveis.</p><div className="mt-8 flex flex-wrap gap-4"><a href="/" className="inline-flex min-h-12 items-center rounded-xl bg-navy px-5 text-surface">Voltar ao início</a><a href="/contato" className="inline-flex min-h-12 items-center rounded-xl border border-line px-5 text-navy">Pedir ajuda</a></div></main>,
   component: () => (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>

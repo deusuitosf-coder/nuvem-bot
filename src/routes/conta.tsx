@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { AccountAccess } from "@/components/account-access";
 
 export const Route = createFileRoute("/conta")({
-  head: () => ({ meta: [{ title: "Minha conta e projetos — Nuven Bot" }] }),
+  head: () => ({ meta: [{ title: "Minha conta e projetos — Nuvem Bot" }] }),
   validateSearch: (search): { modo?: "cadastro" } => search.modo === "cadastro" ? { modo: "cadastro" } : {},
   component: Conta,
 

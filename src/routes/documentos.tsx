@@ -4,7 +4,7 @@ import { cloudClient } from "@/lib/nuven-cloud";
 import { readDocument } from "@/lib/read-document";
 
 export const Route = createFileRoute("/documentos")({
-  head: () => ({ meta: [{ title: "Documentos — Nuven Bot" }] }), component: Documents,
+  head: () => ({ meta: [{ title: "Documentos — Nuvem Bot" }] }), component: Documents,
 });
 function Documents() {
   const [text, setText] = useState("");
@@ -13,7 +13,7 @@ function Documents() {
   const [result, setResult] = useState("");
   const [busy, setBusy] = useState(false);
   return <main className="mx-auto max-w-3xl px-5 py-8 font-sans text-ink">
-    <header className="flex flex-wrap items-center justify-between gap-4"><a href="/" className="font-display text-3xl text-navy">Nuven Bot</a><a href="/conta" className="min-h-11 content-center text-sky underline">Minha conta e projetos</a></header>
+    <header className="flex flex-wrap items-center justify-between gap-4"><a href="/" className="font-display text-3xl text-navy">Nuvem Bot</a><a href="/conta" className="min-h-11 content-center text-sky underline">Minha conta e projetos</a></header>
     <h1 className="mt-10 font-display text-4xl text-navy">Documentos, com o escopo claro.</h1>
     <p className="mt-5 leading-relaxed text-muted">Leia o texto de um PDF ou TXT neste aparelho. A leitura do arquivo acontece no navegador. Apenas ao pedir análise por IA o texto é enviado para processamento. Evite documentos com dados pessoais sensíveis.</p>
     <p className="mt-4 rounded-xl bg-mist p-4 text-navy">Análise por IA: 1 teste gratuito por conta confirmada, com até 3 páginas e 6.000 caracteres. A IA depende de ativação pelo responsável. Falhas de configuração não consomem o teste.</p>
