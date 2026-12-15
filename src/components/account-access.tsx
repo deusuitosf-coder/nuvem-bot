@@ -35,7 +35,7 @@ export function AccountAccess({ embedded = false, initialMode = "login" }: { emb
   const Title = embedded ? "h2" : "h1";
   return <section id="acesso" aria-label="Conta e projetos" className={embedded ? "scroll-mt-6 rounded-3xl border border-line bg-surface p-5 font-sans text-ink shadow-sm sm:p-7" : "mx-auto max-w-5xl px-5 py-8 font-sans text-ink"}>
     <span id="entrar" /><span id="criar-conta" />
-    {!embedded && <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6"><a href="/" className="flex items-center gap-3 font-display text-3xl text-navy"><img src="/nuven-logo.svg" alt="" width="56" height="56" />Nuven Bot</a><a href="/quadro" className="min-h-11 content-center text-sky underline">Meu quadro local</a></header>}
+    {!embedded && <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6"><a href="/" className="flex items-center gap-3 font-display text-3xl text-navy"><img src="/nuven-logo.svg" alt="" width="56" height="56" />Nuvem Bot</a><a href="/quadro" className="min-h-11 content-center text-sky underline">Meu quadro local</a></header>}
     {embedded && <p className="text-xs font-medium tracking-widest text-sky">SEU ESPAÇO DE TRABALHO</p>}
     <Title className={embedded ? "mt-3 font-display text-3xl text-navy" : "mt-8 font-display text-4xl text-navy"}>{embedded ? "Entre ou crie sua conta" : user ? "Meus projetos" : mode === "signup" ? "Crie sua conta" : "Entre na sua conta"}</Title>
     <p className="mt-3 text-sm leading-relaxed text-muted">{embedded ? "Acesse seus projetos na nuvem e organize o próximo passo." : "Os projetos da conta ficam na nuvem. Suas notas anteriores continuam no quadro local; copie um backup apenas se desejar."}</p>

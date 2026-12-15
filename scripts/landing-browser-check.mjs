@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 try {
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 768, 390]) {
     const context = await browser.newContext({ locale: "pt-BR", viewport: { width, height: 844 } });
     const page = await context.newPage();
     const errors = [];
@@ -14,7 +14,7 @@ try {
     await page.reload({ waitUntil: "networkidle" });
     assert.equal(await page.evaluate(() => localStorage.getItem("nuven-bot:quadro:v1")), preserved);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
-    const brand = page.getByRole("link", { name: "Nuven Bot — início", exact: true });
+    const brand = page.getByRole("link", { name: "Nuvem Bot — início", exact: true });
     assert.ok(await brand.locator("img").evaluate((el) => el.getBoundingClientRect().width) >= 40);
     const photo = page.locator('img[src="/nuvem-piloto.webp"]');
     await photo.scrollIntoViewIfNeeded();

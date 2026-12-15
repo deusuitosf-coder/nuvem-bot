@@ -17,9 +17,9 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
   return (
     <main className="mx-auto max-w-6xl px-5 py-6 font-sans text-ink sm:px-8 sm:py-8">
       <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 pb-5">
-        <a href="/" aria-label="Nuven Bot — início" className="flex items-center gap-2.5 text-navy">
+        <a href="/" aria-label="Nuvem Bot — início" className="flex items-center gap-2.5 text-navy">
           <img src="/nuven-logo.svg" alt="" width="40" height="40" />
-          <span className="font-display text-2xl">Nuven Bot</span>
+          <span className="font-display text-2xl">Nuvem Bot</span>
         </a>
         <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-navy">
           <a href="#como-funciona" className="min-h-11 content-center">Como funciona</a>
@@ -134,7 +134,7 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
         <div><p className="text-xs font-medium tracking-widest text-sky">ANTES DE COMEÇAR</p><h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Tudo mais claro, desde o primeiro passo.</h2><p className="mt-4 leading-relaxed text-muted">Escolha como quer trabalhar. Aqui você encontra as diferenças entre a demonstração, sua conta e os serviços sob orçamento.</p><a href="/contato" className="mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-sky underline">Falar com o atendimento <Mail size={18} aria-hidden="true" /></a></div>
         <div className="divide-y divide-line rounded-2xl border border-line bg-surface px-5">
           {[
-            ["Preciso instalar alguma coisa?", "Não. O Nuven Bot funciona pelo navegador. Use o mesmo endereço no celular e no computador."],
+            ["Preciso instalar alguma coisa?", "Não. O Nuvem Bot funciona pelo navegador. Use o mesmo endereço no celular e no computador."],
             ["Onde minhas notas ficam salvas?", "O quadro de demonstração salva neste navegador. Os projetos da sua conta ficam na nuvem. Você também pode exportar um JSON do quadro; esse arquivo não é um backup completo da conta."],
             ["Como funciona a análise por IA?", "Ela depende de conta confirmada, configuração do provedor e limites de uso. O texto só é enviado para análise quando você solicita. Confira as respostas antes de usá-las."],
             ["Gerar um orçamento já faz uma cobrança?", "Não. O rascunho ajuda a definir o escopo. Qualquer contratação precisa de confirmação do pedido, do preço e das condições de entrega."],

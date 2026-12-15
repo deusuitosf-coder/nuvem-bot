@@ -24,7 +24,7 @@ jobs:
                       req = urllib.request.Request(origin + path, headers={'User-Agent': 'NuvenBot-Availability/1.0'})
                       with urllib.request.urlopen(req, timeout=20) as response:
                           content = response.read(200000).decode('utf-8', errors='replace')
-                          ok = response.status == 200 and 'text/html' in response.headers.get('Content-Type', '') and 'nuven bot' in content.lower()
+                          ok = response.status == 200 and 'text/html' in response.headers.get('Content-Type', '') and any(brand in content.lower() for brand in ('nuvem bot', 'nuven bot'))
                           detail = str(response.status)
                   except Exception as error:
                       ok, detail = False, type(error).__name__

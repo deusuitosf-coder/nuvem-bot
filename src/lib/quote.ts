@@ -38,7 +38,7 @@ export function quoteRegistrationScope(q: ReturnType<typeof quoteDraft>) {
 
 export function quoteText(q: ReturnType<typeof quoteDraft>) {
   return [
-    "NUVEN BOT — RASCUNHO DE ORÇAMENTO",
+    "NUVEM BOT — RASCUNHO DE ORÇAMENTO",
     "Estimativa, sujeita à análise de escopo. Não é contratação nem cobrança.",
     `Empresa: ${q.company || "Não informada"}`,
     `Serviço: ${q.label}`,
