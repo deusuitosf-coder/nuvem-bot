@@ -34,6 +34,7 @@ try {
         return reply(p_changes.length);
       }
       if (url.pathname.includes("/rpc/nuven_remaining_uses")) return reply({ ideas: 2, documents: 1 });
+      if (url.pathname.includes("/functions/v1/nuven-service") && request.postDataJSON().text === "Ideia de teste") return reply({ text: "Resultado de teste A" });
       if (url.pathname.includes("/functions/v1/nuven-service")) return reply({ error: "A IA ainda precisa ser ativada. Nenhum teste foi consumido." }, 503);
       if (url.pathname.endsWith("/nuvem_boards")) {
         if (request.method() === "POST") { const input = request.postDataJSON(); const p = { ...input, id: "20000000-0000-4000-8000-" + String(projects.length+1).padStart(12,"0") }; projects.push(p); return reply(p, 201); }
@@ -67,12 +68,28 @@ try {
     await page.goto("http://127.0.0.1:8081/conta", { waitUntil: "networkidle" });
     await page.getByLabel("E-mail", { exact: true }).fill(user.email);
     await page.getByRole("button", { name: "Esqueci minha senha", exact: true }).click();
-    await page.getByRole("status").filter({ hasText: "Não foi possível enviar o pedido" }).waitFor();
+    await page.getByRole("status").filter({ hasText: "Muitas tentativas" }).waitFor();
     assert.equal(await page.getByRole("button", { name: "Esqueci minha senha", exact: true }).isEnabled(), true);
     await page.getByRole("button", { name: "Reenviar confirmação de e-mail", exact: true }).click();
     await page.getByRole("status").filter({ hasText: "Se o cadastro precisar de confirmação" }).waitFor();
     await page.getByLabel("Senha", { exact: true }).fill("Fixture-password-123");
     await page.getByRole("button", { name: "Entrar na minha conta", exact: true }).click();
+    const idea = page.getByLabel("Sua ideia ou estratégia");
+    await idea.fill("Ideia de teste");
+    const analyze = page.getByRole("button", { name: "Analisar minha ideia" });
+    await analyze.click();
+    await page.getByText("Resultado de teste A", { exact: true }).waitFor();
+    await idea.fill("Outra ideia");
+    await analyze.click();
+    await page.getByText(/A IA ainda precisa ser ativada/).waitFor();
+    assert.equal(await page.getByText("Resultado de teste A").count(), 0);
+    projects.push({ id: "20000000-0000-4000-8000-000000000099", owner_id: "10000000-0000-4000-8000-000000000099", title: "Projeto convidado" });
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    const shared = page.locator("option").filter({ hasText: "Projeto convidado" });
+    await shared.waitFor({ state: "attached" });
+    projects.pop();
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await shared.waitFor({ state: "detached" });
     await page.getByLabel("Nome do novo projeto", { exact: true }).fill("Projeto A");
     await page.getByText("Pedido simples aprovado", { exact: true }).waitFor();
     assert.equal(await page.getByRole("button", { name: "Consultar pagamento seguro", exact: true }).count(), 1, "only the approved standard order can offer checkout");

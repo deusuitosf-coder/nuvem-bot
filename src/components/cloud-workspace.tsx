@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { cloudClient } from "@/lib/nuven-cloud";
 import { CloudEditor } from "@/components/cloud-editor";
@@ -10,13 +10,31 @@ export function CloudWorkspace({ user }: { user: User }) {
   const [title, setTitle] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("Carregando seus projetos…");
+  const version = useRef(0);
   async function list() {
+    const request = ++version.current;
     const { data, error } = await cloudClient().from("nuvem_boards").select("id,owner_id,title").order("created_at", { ascending: false }).limit(100);
+    if (request !== version.current) return;
     if (error) throw error;
+    setSelected(id => data?.some(p => p.id === id) ? id : "");
     setProjects(data ?? []);
     setMessage(data?.length ? "" : "Crie seu primeiro projeto. Nenhuma nota local será alterada.");
   }
-  useEffect(() => { list().catch(() => setMessage("Não foi possível carregar seus projetos. Tente atualizar a lista.")); }, [user.id]);
+  useEffect(() => {
+    const update = () => {
+      if (!document.hidden) void list().catch(() => setMessage("Não foi possível carregar seus projetos. Tente atualizar a lista."));
+    };
+    update();
+    const timer = window.setInterval(update, 30000);
+    window.addEventListener("online", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      ++version.current;
+      window.clearInterval(timer);
+      window.removeEventListener("online", update);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [user.id]);
   const project = projects.find(p => p.id === selected);
   return <section className="mt-8">
     <form className="flex flex-wrap items-end gap-3" onSubmit={async e => { e.preventDefault(); setBusy(true); try {
