@@ -5,6 +5,14 @@ import { CloudWorkspace } from "@/components/cloud-workspace";
 import { CloudAnalysis } from "@/components/cloud-analysis";
 import { CloudQuotes } from "@/components/cloud-quotes";
 
+function authMessage(error: unknown, fallback: string) {
+  const status = (error as { status?: number } | null)?.status;
+  if (status === 429) return "Muitas tentativas. Aguarde alguns minutos antes de tentar novamente.";
+  if (status === 0 || (status && status >= 500) || error instanceof TypeError || !navigator.onLine)
+    return "Não foi possível conectar ao serviço de contas. Confira a conexão e tente novamente em alguns minutos.";
+  return fallback;
+}
+
 export function AccountAccess({ embedded = false, initialMode = "login" }: { embedded?: boolean; initialMode?: "signup" | "login" }) {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
@@ -50,14 +58,14 @@ export function AccountAccess({ embedded = false, initialMode = "login" }: { emb
       <CloudAnalysis key={"analysis-" + user.id} />
       <CloudQuotes key={"quotes-" + user.id} />
     </> : <section className={embedded ? "mt-6" : "mt-8 max-w-lg rounded-2xl border border-line bg-surface p-6"}>
-      <div className="flex gap-2 rounded-xl bg-bg p-1"><button className={tab(mode === "login")} aria-pressed={mode === "login"} onClick={() => { setMode("login"); setMessage(""); }}>Entrar</button><button className={tab(mode === "signup")} aria-pressed={mode === "signup"} onClick={() => { setMode("signup"); setMessage(""); }}>Criar conta</button></div>
+      <div className="flex gap-2 rounded-xl bg-bg p-1"><button className={tab(mode === "login")} aria-pressed={mode === "login"} onClick={() => { setMode("login"); setPassword(""); setMessage(""); }}>Entrar</button><button className={tab(mode === "signup")} aria-pressed={mode === "signup"} onClick={() => { setMode("signup"); setPassword(""); setMessage(""); }}>Criar conta</button></div>
       <form className="mt-4 space-y-5" onSubmit={async e => { e.preventDefault(); setBusy(true); setMessage(""); try {
         const client = cloudClient();
         const result = mode === "login" ? await client.auth.signInWithPassword({ email: email.trim(), password }) : await client.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: "https://www.nuvembot.net/conta" } });
         if (result.error) throw result.error;
         setPassword("");
         setMessage(mode === "signup" && !result.data.session ? "Confira seu e-mail para confirmar o cadastro. Se não receber, consulte o spam e tente mais tarde." : "Conta conectada.");
-      } catch { setMessage(mode === "login" ? "Não foi possível entrar. Confira o e-mail, a senha e a confirmação do cadastro." : "Não foi possível cadastrar agora. Confira os dados ou tente mais tarde."); } finally { setBusy(false); } }}>
+      } catch (error) { setMessage(authMessage(error, mode === "login" ? "Não foi possível entrar. Confira o e-mail, a senha e a confirmação do cadastro." : "Não foi possível cadastrar agora. Confira os dados ou tente mais tarde.")); } finally { setBusy(false); } }}>
         <label className="block text-sm text-navy">E-mail<input className={field} type="email" autoComplete="email" maxLength={254} required value={email} onChange={e => setEmail(e.target.value)} /></label>
         <label className="block text-sm text-navy">Senha<input className={field} type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} minLength={mode === "signup" ? 12 : 1} maxLength={128} required value={password} onChange={e => setPassword(e.target.value)} /></label>
         {mode === "signup" && <p className="text-sm text-muted">Use uma senha exclusiva com pelo menos 12 caracteres. O cadastro depende da confirmação do seu e-mail. Consulte os <a className="text-sky underline" href="/termos">termos de uso</a> e a <a className="text-sky underline" href="/privacidade">privacidade</a> antes de cadastrar.</p>}
@@ -68,7 +76,7 @@ export function AccountAccess({ embedded = false, initialMode = "login" }: { emb
         const { error } = await cloudClient().auth.resetPasswordForEmail(email.trim(), { redirectTo: "https://www.nuvembot.net/conta" });
         if (error) throw error;
         setMessage("Se houver uma conta elegível, você receberá as instruções por e-mail. Confira também o spam.");
-      } catch { setMessage("Não foi possível enviar o pedido agora. Tente novamente mais tarde."); }
+      } catch (error) { setMessage(authMessage(error, "Não foi possível enviar o pedido agora. Tente novamente mais tarde.")); }
       finally { setBusy(false); } }}>Esqueci minha senha</button>}
     </section>}
     {message && <p role="status" className="mt-5 rounded-xl bg-mist p-4 text-navy">{message}</p>}
