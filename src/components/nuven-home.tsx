@@ -17,11 +17,11 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
   return (
     <main className="mx-auto max-w-6xl px-5 py-6 font-sans text-ink sm:px-8 sm:py-8">
       <header className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 pb-5">
-        <a href="/" aria-label="Nuven Bot — início" className="flex items-center gap-2.5 text-navy">
+        <a href="/" aria-label="Nuvem Bot — início" className="flex items-center gap-2.5 text-navy">
           <img src="/nuven-logo.svg" alt="" width="40" height="40" />
-          <span className="font-display text-2xl">Nuven Bot</span>
+          <span className="font-display text-2xl">Nuvem Bot</span>
         </a>
-        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-navy">
+        <nav aria-label="Navegação principal" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-base font-semibold text-navy">
           <a href="#como-funciona" className="min-h-11 content-center">Como funciona</a>
           <a href="#servicos" className="min-h-11 content-center">Serviços</a>
           <a href="/contato" className="min-h-11 content-center">Atendimento</a>
@@ -32,28 +32,55 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
 
       <section className="grid items-center gap-7 rounded-3xl border border-line bg-mist p-5 sm:p-9 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <div className="min-w-0">
-          <h1 className="max-w-md font-display text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">E se suas ideias ganhassem um espaço para se conectar? <span className="block">Nuvem Bot, a sua melhor conexão.</span></h1>
-          <p className="mt-4 max-w-sm leading-relaxed text-muted">Organize notas, conecte etapas e planeje seu próximo passo.</p>
+          <h1 className="max-w-md font-display font-bold text-4xl leading-tight text-navy sm:text-5xl lg:text-6xl">E se suas ideias ganhassem um espaço para se conectar? <span className="block">Nuvem Bot, a sua melhor conexão.</span></h1>
+          <p className="mt-4 max-w-sm text-lg font-medium leading-relaxed text-navy">Organize notas, conecte etapas e planeje seu próximo passo.</p>
           <a href="/quadro" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-navy px-4 py-3 font-medium text-surface">
             Experimentar o quadro <ArrowRight size={18} aria-hidden="true" />
           </a>
         </div>
-        <div className="flex min-w-0 flex-col items-center gap-3 sm:flex-row sm:items-end">
-          <img src="/nuvem-piloto.webp" alt="Nuvinha com uma prancheta" width="205" height="234" className="w-24 rounded-2xl sm:w-28 lg:w-32" />
+        <div className="flex min-w-0 flex-col items-center gap-3">
+          <div className="relative isolate grid aspect-[2/1] w-full place-items-center overflow-hidden rounded-2xl">
+            <svg viewBox="0 0 400 200" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
+              {[false, true].map((lower) => (
+                <g key={String(lower)} transform={lower ? "translate(400 200) rotate(180)" : undefined}>
+                  {Array.from({ length: 13 }, (_, index) => {
+                    const x = 12 + index * 31;
+                    const y = 12 + ((index * 37) % 53);
+                    const hubX = 56 + Math.floor(index / 4) * 95;
+                    const hubY = 58 + (index % 3) * 5;
+                    const route = `M ${x} ${y} L ${hubX} ${hubY} L 200 100`;
+                    return (
+                      <g key={x}>
+                        <path d={route} fill="none" stroke="#789db7" strokeOpacity=".65" strokeWidth="1.6" />
+                        <circle cx={x} cy={y} r={index % 3 === 0 ? 3.5 : 2} fill="#4486a3" />
+                        {index % 2 === 0 && <circle r="2.5" fill="#228e92" className="motion-reduce:hidden">
+                          <animateMotion path={route} dur="5s" begin={`-${index * 0.7}s`} repeatCount="indefinite" />
+                        </circle>}
+                      </g>
+                    );
+                  })}
+                </g>
+              ))}
+            </svg>
+            <img src="/nuvem-piloto.webp" alt="Nuvinha com uma prancheta" width="205" height="234" className="w-24 rounded-2xl sm:w-28 lg:w-32" />
+          </div>
           <div className="w-full min-w-0 rounded-2xl border border-line bg-surface p-3 shadow-sm sm:p-4">
-            <p className="flex items-center gap-2 border-b border-line pb-3 text-sm font-semibold text-navy">
+            <p className="flex items-center gap-2 border-b border-line pb-3 text-base font-bold text-navy">
               <ClipboardList size={18} aria-hidden="true" /> Exemplo de quadro
             </p>
             <ol className="mt-3 grid gap-2 text-navy min-[500px]:grid-cols-3">
               {[
-                { title: "Ideia", detail: "Organizar uma feira", Icon: Lightbulb },
-                { title: "Plano", detail: "Listar tarefas e responsáveis", Icon: ClipboardList },
-                { title: "Próximo passo", detail: "Convidar a equipe", Icon: Check },
-              ].map(({ title, detail, Icon }) => (
-                <li key={title} className="min-w-0 rounded-xl border border-line bg-bg p-3">
-                  <Icon size={18} className="text-sky" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-semibold">{title}</p>
-                  <p className="mt-1 break-words text-xs leading-relaxed text-muted">{detail}</p>
+                { title: "Ideia", detail: "Organizar uma feira", Icon: Lightbulb, href: "/quadro?atividade=capturar" },
+                { title: "Plano", detail: "Listar tarefas e responsáveis", Icon: ClipboardList, href: "/quadro?atividade=conectar" },
+                { title: "Próximo passo", detail: "Convidar a equipe", Icon: Check, href: "/quadro" },
+              ].map(({ title, detail, Icon, href }) => (
+                <li key={title} className="min-w-0">
+                  <a href={href} className="block h-full rounded-xl border border-line bg-bg p-3 transition-colors hover:border-sky hover:bg-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky active:bg-mist">
+                    <Icon size={22} className="text-sky" aria-hidden="true" />
+                    <p className="mt-2 text-base font-bold">{title}</p>
+                    <p className="mt-1 break-words text-sm font-medium leading-relaxed text-navy">{detail}</p>
+                    <span className="mt-3 flex items-center gap-1 text-sm font-semibold text-navy">Abrir <ArrowRight size={16} aria-hidden="true" /></span>
+                  </a>
                 </li>
               ))}
             </ol>
@@ -134,7 +161,7 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
         <div><p className="text-xs font-medium tracking-widest text-sky">ANTES DE COMEÇAR</p><h2 className="mt-3 font-display text-3xl text-navy sm:text-4xl">Tudo mais claro, desde o primeiro passo.</h2><p className="mt-4 leading-relaxed text-muted">Escolha como quer trabalhar. Aqui você encontra as diferenças entre a demonstração, sua conta e os serviços sob orçamento.</p><a href="/contato" className="mt-5 inline-flex min-h-11 items-center gap-2 font-medium text-sky underline">Falar com o atendimento <Mail size={18} aria-hidden="true" /></a></div>
         <div className="divide-y divide-line rounded-2xl border border-line bg-surface px-5">
           {[
-            ["Preciso instalar alguma coisa?", "Não. O Nuven Bot funciona pelo navegador. Use o mesmo endereço no celular e no computador."],
+            ["Preciso instalar alguma coisa?", "Não. O Nuvem Bot funciona pelo navegador. Use o mesmo endereço no celular e no computador."],
             ["Onde minhas notas ficam salvas?", "O quadro de demonstração salva neste navegador. Os projetos da sua conta ficam na nuvem. Você também pode exportar um JSON do quadro; esse arquivo não é um backup completo da conta."],
             ["Como funciona a análise por IA?", "Ela depende de conta confirmada, configuração do provedor e limites de uso. O texto só é enviado para análise quando você solicita. Confira as respostas antes de usá-las."],
             ["Gerar um orçamento já faz uma cobrança?", "Não. O rascunho ajuda a definir o escopo. Qualquer contratação precisa de confirmação do pedido, do preço e das condições de entrega."],
