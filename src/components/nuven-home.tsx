@@ -38,8 +38,32 @@ export function NuvenHome({ children }: { children?: ReactNode }) {
             Experimentar o quadro <ArrowRight size={18} aria-hidden="true" />
           </a>
         </div>
-        <div className="flex min-w-0 flex-col items-center gap-3 sm:flex-row sm:items-end">
-          <img src="/nuvem-piloto.webp" alt="Nuvinha com uma prancheta" width="205" height="234" className="w-24 rounded-2xl sm:w-28 lg:w-32" />
+        <div className="flex min-w-0 flex-col items-center gap-3">
+          <div className="relative isolate grid aspect-[2/1] w-full place-items-center overflow-hidden rounded-2xl">
+            <svg viewBox="0 0 400 200" aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full">
+              {[false, true].map((lower) => (
+                <g key={String(lower)} transform={lower ? "translate(400 200) rotate(180)" : undefined}>
+                  {Array.from({ length: 13 }, (_, index) => {
+                    const x = 12 + index * 31;
+                    const y = 12 + ((index * 37) % 53);
+                    const hubX = 56 + Math.floor(index / 4) * 95;
+                    const hubY = 58 + (index % 3) * 5;
+                    const route = `M ${x} ${y} L ${hubX} ${hubY} L 200 100`;
+                    return (
+                      <g key={x}>
+                        <path d={route} fill="none" stroke="#789db7" strokeOpacity=".38" />
+                        <circle cx={x} cy={y} r={index % 3 === 0 ? 3.5 : 2} fill="#4486a3" />
+                        {index % 2 === 0 && <circle r="2.5" fill="#228e92" className="motion-reduce:hidden">
+                          <animateMotion path={route} dur="5s" begin={`-${index * 0.7}s`} repeatCount="indefinite" />
+                        </circle>}
+                      </g>
+                    );
+                  })}
+                </g>
+              ))}
+            </svg>
+            <img src="/nuvem-piloto.webp" alt="Nuvinha com uma prancheta" width="205" height="234" className="w-24 rounded-2xl sm:w-28 lg:w-32" />
+          </div>
           <div className="w-full min-w-0 rounded-2xl border border-line bg-surface p-3 shadow-sm sm:p-4">
             <p className="flex items-center gap-2 border-b border-line pb-3 text-sm font-semibold text-navy">
               <ClipboardList size={18} aria-hidden="true" /> Exemplo de quadro
