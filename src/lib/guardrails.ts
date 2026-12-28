@@ -23,6 +23,8 @@ export function screenMessage(text: string) {
 }
 
 export function plainText(value: string, max: number) {
+  // Strip ASCII control characters from user-visible text.
+  // eslint-disable-next-line no-control-regex
   return value.replace(/[<>\u0000-\u001F]/g, "").slice(0, max);
 }
 
