@@ -278,7 +278,9 @@ function tokenIdentityKey(token: string): string {
             .digest("base64url");
         }
       }
-    } catch {}
+    } catch {
+      // Fall back to the token hash when the payload cannot be decoded.
+    }
   }
   return createHash("sha256").update(token).digest("base64url");
 }

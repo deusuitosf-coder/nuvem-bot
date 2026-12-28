@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { cloudClient } from "@/lib/nuven-cloud";
 import { cloudBoard, cloudChanges, cloudIdentifiers, type CloudItem } from "@/lib/cloud-board";
@@ -18,7 +18,7 @@ export function CloudEditor({ project, user }: { project: { id: string; title: s
   const saving = useRef(false);
   const refreshVersion = useRef(0);
   const active = useRef(true);
-  async function read() {
+  const read = useCallback(async () => {
     const client = cloudClient();
     const access = await client.from("nuvem_boards").select("id").eq("id", project.id).maybeSingle();
     if (access.error || !access.data) throw new Error("Projeto indisponível ou acesso retirado. Atualize sua lista de projetos.");
@@ -31,20 +31,20 @@ export function CloudEditor({ project, user }: { project: { id: string; title: s
       if ((data?.length ?? 0) < 1000) break;
     }
     return { rows, current: cloudBoard(rows) };
-  }
-  async function invitations() {
+  }, [project.id]);
+  const invitations = useCallback(async (version = refreshVersion.current) => {
     const { data, error } = await cloudClient().from("nuvem_access").select("email,role").eq("board_id", project.id);
     if (error) throw error;
-    if (!active.current) return;
+    if (!active.current || version !== refreshVersion.current) return;
     const entries = (data ?? []) as { email: string; role: "reader" | "editor" }[];
     setMembers(entries);
     setCanEdit(project.owner_id === user.id || entries.some(m => m.email === user.email?.toLowerCase() && m.role === "editor"));
-  }
-  async function refresh() {
+  }, [project.id, project.owner_id, user.id, user.email]);
+  const refresh = useCallback(async () => {
     const version = ++refreshVersion.current;
     try {
       const { current } = await read();
-      await invitations();
+      await invitations(version);
       if (active.current && version === refreshVersion.current) {
         setBoard(current); setReady(true); setMessage("Projeto atualizado na nuvem.");
       }
@@ -55,10 +55,12 @@ export function CloudEditor({ project, user }: { project: { id: string; title: s
       }
       throw error;
     }
-  }
+  }, [read, invitations]);
+  const invalidateRefresh = useCallback(() => { refreshVersion.current += 1; }, []);
   useEffect(() => {
     active.current = true;
-    const update = () => { if (!saving.current) void refresh().catch(() => undefined); };
+    let closed = false;
+    const update = () => { if (!closed && !saving.current) void refresh().catch(() => undefined); };
     update();
     let timer: ReturnType<typeof setTimeout>;
     const poll = setInterval(update, 15000);
@@ -68,12 +70,12 @@ export function CloudEditor({ project, user }: { project: { id: string; title: s
     const channel = client.channel("nuven-project-" + project.id).on("postgres_changes", { event: "*", schema: "public", table: "nuvem_items", filter: "board_id=eq." + project.id }, () => {
       clearTimeout(timer); timer = setTimeout(update, 300);
     }).subscribe(status => {
-      if (!active.current) return;
+      if (closed || !active.current) return;
       if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") setMessage("Conexão ao vivo interrompida. Atualizamos a cada 15 segundos; você também pode atualizar agora.");
       if (status === "SUBSCRIBED") update();
     });
-    return () => { active.current = false; ++refreshVersion.current; clearTimeout(timer); clearInterval(poll); window.removeEventListener("focus", update); window.removeEventListener("online", update); void client.removeChannel(channel); };
-  }, [project.id]);
+    return () => { closed = true; active.current = false; invalidateRefresh(); clearTimeout(timer); clearInterval(poll); window.removeEventListener("focus", update); window.removeEventListener("online", update); void client.removeChannel(channel); };
+  }, [project.id, refresh, invalidateRefresh]);
   async function save(transform: (current: Board) => Board) {
     if (saving.current || !canEdit) return;
     saving.current = true;
